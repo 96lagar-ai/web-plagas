@@ -169,15 +169,17 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
 @media (max-width: 560px) { .tag-picker { grid-template-columns: 1fr; } }
 
 /* Cotizador: campos a la izquierda y mapa compacto a la derecha en computadora. */
-.quote-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr); grid-template-areas:"top map" "fields map"; gap:1.25rem; align-items:start; }
+.quote-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr); grid-template-areas:"top map" "fields result"; gap:1.25rem; align-items:start; }
 .quote-top { grid-area:top; }
 .quote-fields { grid-area:fields; display:grid; gap:1.25rem; min-width:0; }
-#mapa-cotizador { grid-area:map; position:sticky; top:96px; padding:1rem; }
-#mapa-vista { min-height:320px; }
+#mapa-cotizador { grid-area:map; position:static; padding:1.25rem; min-height:460px; }
+#mapa-vista { min-height:360px; }
+.quote-result { grid-area:result; align-self:start; }
+[hidden] { display:none !important; }
 .tag-picker { grid-template-columns:1fr; }
 @media (max-width: 900px) {
-  .quote-layout { grid-template-columns:1fr; grid-template-areas:"top" "map" "fields"; }
-  #mapa-cotizador { position:static; }
+  .quote-layout { grid-template-columns:1fr; grid-template-areas:"top" "map" "fields" "result"; }
+  #mapa-cotizador { min-height:0; }
   #mapa-vista { min-height:280px; }
 }
 @media (max-width: 560px) {
