@@ -224,6 +224,7 @@
 
     if (!direccion || !listaPlagas.length) {
       textoResultado.textContent = !direccion ? 'Escribe una dirección o referencia para continuar.' : 'Agrega al menos una plaga.';
+      enlaceWhatsApp.hidden = true;
       resultado.hidden = false;
       return;
     }
@@ -273,10 +274,12 @@
       enlaceWhatsApp.href = `https://wa.me/${area.telefono}?text=${encodeURIComponent(mensaje)}`;
       enlaceWhatsApp.textContent = `Enviar cotización por WhatsApp a ${area.nombre}`;
       enlaceWhatsApp.removeAttribute('aria-disabled');
+      enlaceWhatsApp.hidden = false;
     } else {
       enlaceWhatsApp.removeAttribute('href');
       enlaceWhatsApp.textContent = 'Marca tu ubicación para enviar por WhatsApp';
       enlaceWhatsApp.setAttribute('aria-disabled', 'true');
+      enlaceWhatsApp.hidden = false;
     }
     resultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });

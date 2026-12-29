@@ -19,10 +19,7 @@
       map.panTo(pos);
       map.setZoom(16);
     }
-    if (address) {
-      direccion.value = address;
-      if (buscadorGoogle) buscadorGoogle.value = address;
-    }
+    if (address) direccion.value = address;
     window.setQuoteLocation?.(pos);
     estado.textContent = 'Ubicación marcada. Puedes mover el pin para ajustarla.';
   }
@@ -71,21 +68,15 @@
       const { BasicPlaceAutocompleteElement } = await google.maps.importLibrary('places');
       buscadorGoogle = new BasicPlaceAutocompleteElement({
         includedRegionCodes: ['mx'],
-        locationBias: { radius: 70000, center: centro },
-        placeholder: direccion.placeholder,
+        // Google acepta hasta 50 km de radio; 70 km hacía que el buscador devolviera error.
+        locationBias: { radius: 50000, center: centro },
+        placeholder: 'Busca calle, colonia o lugar…',
         requestedLanguage: 'es',
         requestedRegion: 'mx'
       });
       buscadorGoogle.id = 'direccion-google';
-      buscadorGoogle.setAttribute('aria-label', 'Dirección, colonia o referencia');
-      direccion.insertAdjacentElement('afterend', buscadorGoogle);
-      direccion.hidden = true;
-      direccion.required = false;
-
-      // Si la persona escribe sin elegir sugerencia, se conserva su texto como referencia.
-      buscadorGoogle.addEventListener('input', () => {
-        direccion.value = buscadorGoogle.value || '';
-      });
+      buscadorGoogle.setAttribute('aria-label', 'Buscar dirección en Google');
+      document.getElementById('buscador-google').appendChild(buscadorGoogle);
       buscadorGoogle.addEventListener('gmp-select', async (event) => {
         const textoEscrito = direccion.value;
         try {
