@@ -192,7 +192,9 @@
   form.tipoInmueble.addEventListener('change', pintarCampos);
   pintarCampos();
 
+  window.setQuoteLocation = (pos) => { ubicacion = pos; };
   botonUbicacion.addEventListener('click', () => {
+    if (window.google?.maps) return; // mapa.js maneja el botón cuando Google Maps cargó.
     if (!navigator.geolocation) {
       estadoUbicacion.textContent = 'Tu navegador no permite obtener la ubicación. Podrás marcarla en el mapa.';
       return;
