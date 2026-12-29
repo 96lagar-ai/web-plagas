@@ -33,3 +33,9 @@ Peso objetivo: portada menor a 250 KB; tarjetas menor a 120 KB; logo menor a 80 
 | `imagenes/equipo-proteccion.webp` | Técnico con EPP y equipo | 1200×800 |
 
 Romo puede buscar/seleccionar/descargar candidatas con licencia adecuada, generar ilustraciones de apoyo y optimizarlas. Las fotos reales de Luis/Gonzalo y productos tendrán prioridad para confianza.
+
+## Estado 2026-12-29
+
+- `imagenes/portada-tecnico.webp`: imagen de apoyo generada por Romo, 1600×1000, optimizada. No representa a Luis, Gonzalo ni a un cliente real; reemplazarla o complementarla con fotos reales.
+- Plagas: fotografías temporales de Wikimedia Commons enlazadas desde `plagas.html`, con autores y enlaces a la ficha/licencia en “Créditos de imágenes” al final de esa página.
+- Luis agregará después sus fotos reales; entonces se decidirá dónde ubicarlas o si conviene una pequeña galería.

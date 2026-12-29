@@ -218,3 +218,11 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
 .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: var(--blanco); color: var(--verde-900); padding: .75rem 1rem; border-radius: 0 0 var(--radio) var(--radio); font-weight: 700; }
 .skip-link:focus { top: 0; }
 :focus-visible { outline: 3px solid var(--terracota-500); outline-offset: 3px; }
+
+/* Imágenes de portada y plagas. */
+.hero-media { margin: 2rem 0 0; }
+.hero-media img { display: block; width: 100%; height: auto; border-radius: var(--radio); }
+.hero-media figcaption { color: #dcebe2; font-size: .9rem; margin-top: .5rem; }
+.pest-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radio) - 4px); margin-bottom: 1rem; background: #e7eee9; }
+.image-credits { margin-top: 2rem; }
+.image-credits summary { cursor: pointer; font-weight: 700; }
