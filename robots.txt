@@ -1,0 +1,5 @@
+# TODO-LUIS: confirmar dominio principal antes de publicar.
+User-agent: *
+Allow: /
+Disallow: /panel/
+Sitemap: https://plagascuernavaca.com/sitemap.xml

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO-LUIS: confirmar dominio principal antes de publicar. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://plagascuernavaca.com/</loc></url>
+  <url><loc>https://plagascuernavaca.com/servicios.html</loc></url>
+  <url><loc>https://plagascuernavaca.com/plagas.html</loc></url>
+  <url><loc>https://plagascuernavaca.com/contacto.html</loc></url>
+  <url><loc>https://plagascuernavaca.com/privacidad.html</loc></url>
+</urlset>

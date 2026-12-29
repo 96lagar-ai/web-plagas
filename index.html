@@ -6,6 +6,15 @@
   <title>COPLA | Control de plagas en Cuernavaca y Cuautla</title>
   <meta name="description" content="COPLA ofrece control de plagas y fumigación en Cuernavaca, Cuautla y alrededores. Cotiza tu servicio y protege tu hogar.">
   <!-- TODO-LUIS: confirmar dominio principal antes de publicar canonical y redes sociales. -->
+  <meta name="theme-color" content="#123524">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="COPLA">
+  <meta property="og:title" content="COPLA | Control de plagas en Cuernavaca y Cuautla">
+  <meta property="og:description" content="COPLA ofrece control de plagas y fumigación en Cuernavaca, Cuautla y alrededores. Cotiza tu servicio y protege tu hogar.">
+  <!-- TODO-LUIS: agregar og:url y og:image cuando se confirmen dominio e imagen social. -->
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/app.js" defer></script>
   <script src="js/cotizador.js" defer></script>
@@ -15,6 +24,7 @@
   <script type="module" src="js/resenas.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <!-- Encabezado compartido. Menú final: Inicio, Servicios, Plagas y Contacto. -->
   <header class="site-header">
     <div class="container nav-wrap">
@@ -25,7 +35,7 @@
       <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">Menú</button>
       <nav class="site-nav" id="menu" aria-label="Navegación principal">
         <ul>
-          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
           <li><a href="servicios.html">Servicios</a></li>
           <li><a href="plagas.html">Plagas</a></li>
           <li><a href="contacto.html">Contacto</a></li>
@@ -34,7 +44,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenido" tabindex="-1">
     <!-- La marca y el servicio encabezan; no se pide elegir área. Ver REGLAS.md, sección 3. -->
     <section class="hero">
       <div class="container reveal visible">
