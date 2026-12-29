@@ -186,3 +186,9 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
   .form-grid { grid-template-columns:1fr; }
   #mapa-vista { min-height:240px; }
 }
+
+/* Plagas y Contacto */
+.filters{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1rem}
+.selection-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:var(--crema);border:1px solid var(--borde);border-radius:var(--radio);padding:1rem;margin-bottom:1.25rem}
+.pest-card.selected{outline:3px solid var(--terracota-500)}
+.pest-detail{margin-top:1.5rem}
