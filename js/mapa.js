@@ -1,6 +1,6 @@
 // Google Maps del cotizador: buscador, pin movible y ubicación actual.
 // REGLA: la ubicación solo se adjunta al enviar la cotización por WhatsApp. Ver REGLAS.md, sección 3.
-// Se usan Places API (New) y Geocoding API v4 para que también funcione con la clave demo de pruebas.
+// Se usan Places UI Kit y Geocoding API v4 para que también funcione con la clave demo de pruebas.
 (function () {
   const estado = document.getElementById('ubicacion-estado');
   const direccion = document.getElementById('direccion');
@@ -67,8 +67,9 @@
     estado.textContent = 'Busca tu dirección, usa tu ubicación actual o mueve el pin.';
 
     try {
-      const { PlaceAutocompleteElement } = await google.maps.importLibrary('places');
-      buscadorGoogle = new PlaceAutocompleteElement({
+      // BasicPlaceAutocompleteElement es el buscador de Places UI Kit compatible con la clave demo.
+      const { BasicPlaceAutocompleteElement } = await google.maps.importLibrary('places');
+      buscadorGoogle = new BasicPlaceAutocompleteElement({
         includedRegionCodes: ['mx'],
         locationBias: { radius: 70000, center: centro },
         placeholder: direccion.placeholder,
@@ -85,16 +86,25 @@
       buscadorGoogle.addEventListener('input', () => {
         direccion.value = buscadorGoogle.value || '';
       });
-      buscadorGoogle.addEventListener('gmp-select', async ({ placePrediction }) => {
+      buscadorGoogle.addEventListener('gmp-select', async (event) => {
+        const textoEscrito = direccion.value;
         try {
-          const place = placePrediction.toPlace();
-          await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'location'] });
-          if (!place.location) throw new Error('Sin ubicación');
-          setLocation(
-            place.location.lat(),
-            place.location.lng(),
-            place.formattedAddress || place.displayName || buscadorGoogle.value
-          );
+          const placeId = event.place?.id;
+          if (!placeId) throw new Error('Sin Place ID');
+          estado.textContent = 'Ubicando la dirección elegida…';
+          const url = `https://geocode.googleapis.com/v4/geocode/places/${encodeURIComponent(placeId)}?languageCode=es&regionCode=MX`;
+          const response = await fetch(url, {
+            headers: {
+              'X-Goog-Api-Key': key,
+              'X-Goog-FieldMask': 'formattedAddress,location'
+            }
+          });
+          if (!response.ok) throw new Error('Geocoding no disponible');
+          const data = await response.json();
+          const lat = data.location?.latitude;
+          const lng = data.location?.longitude;
+          if (typeof lat !== 'number' || typeof lng !== 'number') throw new Error('Sin ubicación');
+          setLocation(lat, lng, data.formattedAddress || textoEscrito);
         } catch (error) {
           estado.textContent = 'No encontramos ese punto. Mueve el pin manualmente.';
         }

@@ -55,7 +55,8 @@
         <p class="lead">Busca tu dirección y ajusta el pin en el mini mapa. La ubicación se adjuntará solamente cuando decidas enviar la cotización.</p>
 <form class="quote-form" id="cotizador-form">
   <div class="quote-layout">
-  <div class="form-grid quote-top">
+  <section class="quote-location" aria-label="Datos de contacto y ubicación">
+  <div class="quote-person">
     <div class="field">
       <label for="nombre">Tu nombre (opcional)</label>
       <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Luis">
@@ -66,16 +67,22 @@
     </div>
   </div>
 
-  <!-- TODO-LUIS: reemplazar este espacio por Google Maps con buscador y pin movible. -->
   <aside class="map-placeholder" id="mapa-cotizador" aria-label="Mapa de ubicación">
     <div>
       <strong>Ubicación del servicio</strong>
-      <p class="help" id="ubicacion-estado">Usa tu ubicación actual para ver el mapa. Después podrás buscar una dirección y mover el pin.</p>
+      <p class="help" id="ubicacion-estado">Busca tu dirección, usa tu ubicación actual o mueve el pin.</p>
       <button class="btn btn-outline" id="usar-ubicacion" type="button">Usar mi ubicación actual</button>
       <div id="mapa-google" hidden aria-label="Mapa interactivo de Google"></div>
       <iframe id="mapa-vista" title="Mapa de la ubicación seleccionada" loading="lazy" hidden></iframe>
     </div>
   </aside>
+
+  <div class="quote-result" id="cotizacion-resultado" hidden aria-live="polite">
+    <strong id="cotizacion-texto"></strong>
+    <p class="help">Precio sujeto a confirmación durante la visita.</p>
+    <a class="btn btn-green" id="enviar-whatsapp" target="_blank" rel="noopener">Enviar cotización por WhatsApp</a>
+  </div>
+  </section>
 
   <div class="quote-fields">
   <fieldset class="field">
