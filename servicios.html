@@ -3,13 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Servicios | COPLA</title>
-  <meta name="description" content="Servicios y productos COPLA.">
+  <title>Servicios y productos | COPLA</title>
+  <meta name="description" content="Servicios de control de plagas preventivo y correctivo, planes recurrentes y productos COPLA listos para usar en Cuernavaca, Cuautla y alrededores.">
+  <!-- TODO-LUIS: confirmar dominio principal antes de publicar canonical y redes sociales. -->
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <!-- TODO-LUIS: construir esta página en su etapa correspondiente. -->
-  <main class="section"><div class="container"><h1>Servicios</h1><p>Página en construcción.</p><p><a href="index.html">Volver a Inicio</a></p></div></main>
+  <!-- Encabezado compartido. Menú final: Inicio, Servicios, Plagas y Contacto. -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="COPLA, ir a Inicio">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>COPLA</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">Menú</button>
+      <nav class="site-nav" id="menu" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html" aria-current="page">Servicios</a></li>
+          <li><a href="plagas.html">Plagas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container reveal visible">
+        <span class="eyebrow">Servicios COPLA</span>
+        <h1>Control de plagas para tu hogar o negocio</h1>
+        <p><strong>Cazamos la plaga, protegemos tu hogar.</strong> Servicio preventivo y correctivo en Cuernavaca, Cuautla y alrededores.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html#cotizador">Cotizar servicio</a>
+          <a class="btn btn-ghost" href="#productos">Ver productos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGLA: mostrar todos los servicios, empezando por los más comunes o comerciales. Ver REGLAS.md, sección 5. -->
+    <section class="section section-white">
+      <div class="container reveal">
+        <span class="eyebrow">Qué hacemos</span>
+        <h2>Servicios</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Servicio correctivo</h3>
+            <p>Cuando ya hay plaga visible. Según lo que necesites, puede tratarse como urgencia y agendarse lo antes posible.</p>
+          </article>
+          <article class="card">
+            <h3>Servicio preventivo</h3>
+            <p>Para mantener tu hogar o negocio protegido antes de que la plaga se instale, con revisión de áreas de oportunidad.</p>
+          </article>
+          <article class="card">
+            <h3>Planes recurrentes</h3>
+            <p>Planes mensuales, trimestrales y semestrales, ajustados a las necesidades de tu inmueble.</p>
+          </article>
+          <article class="card">
+            <h3>Hogares y Airbnb</h3>
+            <p>Casas, departamentos y casas de descanso, con cotización estimada desde el cotizador de Inicio.</p>
+          </article>
+          <article class="card">
+            <h3>Negocios y oficinas</h3>
+            <p>Atención para negocios y oficinas. El certificado foliado se entrega cuando el cliente o negocio lo solicita.</p>
+            <!-- TODO-LUIS: confirmar licencia sanitaria y responsable técnico antes de publicarlos. -->
+          </article>
+          <article class="card">
+            <h3>Restaurantes, almacenes y áreas verdes</h3>
+            <p>Estos casos se revisan manualmente para darte un precio responsable según tamaño, giro y condiciones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="container reveal">
+        <span class="eyebrow">Confianza</span>
+        <h2>Garantía y cuidado</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>21 días sin ver plagas</h3>
+            <p>Garantía siguiendo las indicaciones que te dejemos después del servicio.</p>
+          </article>
+          <article class="card">
+            <h3>Protección de 2 a 3 meses</h3>
+            <p>Para la gran mayoría de plagas domésticas. La duración depende de las condiciones del lugar y de corregir las áreas de oportunidad; si sigues las indicaciones, reaplicamos sin costo en las áreas problemáticas.</p>
+          </article>
+          <article class="card">
+            <h3>Opciones con cuidado</h3>
+            <p>Buscamos opciones sin olor y que no dejen manchas, adecuadas para hogares con niños pequeños o mascotas. Si alguna persona no puede salir del domicilio por una condición médica o por edad avanzada, buscamos alternativas para realizar el servicio con el mayor cuidado y comodidad posible. El técnico te indicará la mejor opción según tu caso.</p>
+          </article>
+        </div>
+        <p class="lead">Antes del servicio guarda los alimentos y deja el lugar lo más limpio posible. No limpies después de la aplicación, porque podrías retirar o neutralizar el ingrediente activo.</p>
+      </div>
+    </section>
+
+    <!-- REGLA: productos dentro de Servicios. Ver REGLAS.md, sección 6.
+         TODO-LUIS: antes de publicar, conciliar concentración final, etiqueta, instrucciones y tiempos de reingreso con las fichas de los concentrados. No prometer seguridad absoluta. -->
+    <section class="section section-white" id="productos">
+      <div class="container reveal">
+        <span class="eyebrow">Productos COPLA</span>
+        <h2>Productos listos para usar</h2>
+        <p class="lead">Venta bajo pedido por WhatsApp en Cuernavaca y Cuautla. Indícanos tipo de producto, cantidad y ubicación.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Interior · Atomizador verde</h3>
+            <p><strong>Aplicación Profesional</strong>, fórmula lista para usar en interiores, hogar y áreas residenciales.</p>
+            <p>Para cucaracha alemana y americana, hormigas, arañas, tijerillas, pescaditos de plata y otros insectos rastreros de interior.</p>
+            <p>Residual de 3 a 4 semanas en superficies interiores que no se lavan constantemente.</p>
+          </article>
+          <article class="card">
+            <h3>Exterior · Atomizador azul</h3>
+            <p><strong>Aplicación Urbana / Refuerzo</strong>, fórmula lista para usar en exteriores, perímetros, patios, registros y coladeras.</p>
+            <p>Para cucaracha de drenaje/americana, alacranes, hormigas de jardín, grillos, moscas, mosquitos y plagas rastreras de exterior.</p>
+            <p>Residual de 3 a 4 semanas en condiciones secas.</p>
+          </article>
+          <article class="card">
+            <h3>Precios y mayoreo</h3>
+            <p>1 litro: <strong>$100 MXN</strong> · 1.5 litros: <strong>$120 MXN</strong></p>
+            <p>Mayoreo: <strong>$85 MXN por litro</strong> desde 5 litros y <strong>$75 MXN por litro</strong> desde 10 litros, en cualquiera de los dos productos.</p>
+            <p>Entrega sin costo al día siguiente si la agenda lo permite, máximo en 2 a 3 días según carga de trabajo.</p>
+            <!-- TODO-LUIS: definir costo exacto de relleno y condiciones/tiempo de garantía del atomizador. -->
+          </article>
+        </div>
+        <p>Reaplicación recomendada: cada semana en áreas de alta actividad; al bajar la actividad, espaciar a cada 15 días o hasta un mes. Un litro puede durar aproximadamente de 1 a 2 meses según áreas y actividad.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/525530813204?text=Hola%2C%20quiero%20pedir%20un%20producto%20COPLA.%20Tipo%3A%20%20Cantidad%3A%20%20Ubicaci%C3%B3n%3A%20" target="_blank" rel="noopener">Pedir en Cuautla</a>
+          <a class="btn btn-outline" href="https://wa.me/527773638388?text=Hola%2C%20quiero%20pedir%20un%20producto%20COPLA.%20Tipo%3A%20%20Cantidad%3A%20%20Ubicaci%C3%B3n%3A%20" target="_blank" rel="noopener">Pedir en Cuernavaca</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section>
+          <h2>COPLA</h2>
+          <p>Cazamos la plaga, protegemos tu hogar.</p>
+          <p>Lunes a viernes, 8:00 a 18:00.<br>Sábado, 9:00 a 16:00.<br>Servicios fuera de horario con programación previa.</p>
+        </section>
+        <section>
+          <h3>Contacto por área</h3>
+          <ul class="footer-links">
+            <li>Cuautla: <a href="https://wa.me/525530813204" target="_blank" rel="noopener">55 3081 3204</a></li>
+            <li>Cuernavaca: <a href="https://wa.me/527773638388" target="_blank" rel="noopener">777 363 8388</a></li>
+          </ul>
+          <!-- TODO-LUIS: agregar correo real cuando exista el buzón y dominio confirmados. -->
+        </section>
+        <section>
+          <h3>Enlaces</h3>
+          <ul class="footer-links">
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="servicios.html#productos">Productos</a></li>
+            <li><a href="plagas.html">Plagas</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Síguenos</h3>
+          <ul class="footer-links">
+            <!-- TODO-LUIS: reemplazar Facebook cuando la página esté trabajada como COPLA. -->
+            <li><a href="https://www.facebook.com/PlagasCuernavaca" target="_blank" rel="noopener">Facebook</a></li>
+            <!-- TODO-LUIS: reemplazar Instagram cuando la cuenta esté trabajada como COPLA. -->
+            <li><a href="https://www.instagram.com/luis.plagas" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> COPLA</span>
+        <span><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel/">Panel</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp fijo por defecto: Cuernavaca. Ver REGLAS.md, sección 1. -->
+  <a class="wa-float" href="https://wa.me/527773638388?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20servicio%20de%20control%20de%20plagas." target="_blank" rel="noopener" aria-label="Enviar WhatsApp a COPLA Cuernavaca">WhatsApp</a>
 </body>
 </html>

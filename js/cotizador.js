@@ -13,7 +13,6 @@
   const botonUbicacion = document.getElementById('usar-ubicacion');
   const mapaVista = document.getElementById('mapa-vista');
   const plagaSelect = document.getElementById('plaga-select');
-  const agregarPlaga = document.getElementById('agregar-plaga');
   const plagasSeleccionadas = document.getElementById('plagas-seleccionadas');
   const plagasOcultas = document.getElementById('plagas-ocultas');
   const otraPlagaWrap = document.getElementById('otra-plaga-wrap');
@@ -42,28 +41,32 @@
     departamento: [
       ['cuartos', 'Cuartos', 'number', 2, true, 'Cuenta cocina, comedor y estudio como cuartos.'],
       ['banos', 'Baños', 'number', 1, true],
-      ['jardin', 'Jardín o terraza', 'jardin', 'sin', true],
+      ['piso', 'Piso donde se encuentra', 'number', 1, true],
+      ['jardin', 'Terraza o balcón', 'jardin', 'sin', true],
       ['metros', 'Metros cuadrados (opcional)', 'number', '', false]
     ],
     airbnb: [
-      ['cuartos', 'Cuartos', 'number', 2, true, 'Cuenta cocina, comedor y estudio como cuartos.'],
+      ['cuartos', 'Recámaras y espacios comunes', 'number', 2, true, 'Cuenta sala, comedor y cocina como espacios.'],
+      ['camas', 'Número de camas', 'number', '', true],
       ['banos', 'Baños', 'number', 1, true],
-      ['jardin', 'Jardín', 'jardin', 'sin', true],
+      ['jardin', 'Jardín o terraza', 'jardin', 'sin', true],
       ['metros', 'Metros cuadrados (opcional)', 'number', '', false],
       ['alberca', '¿Tiene alberca?', 'si-no', 'no', true]
     ],
     negocio: [
       ['giro', 'Giro del negocio', 'text', '', true, 'Ej. tienda, estética, taller, farmacia.'],
       ['cuartos', 'Áreas o espacios a tratar', 'number', 2, true],
+      ['metros', 'Metros cuadrados aproximados', 'number', '', true],
       ['banos', 'Baños', 'number', 1, true],
-      ['jardin', 'Exterior o jardín', 'jardin', 'sin', true],
-      ['metros', 'Metros cuadrados (opcional)', 'number', '', false]
+      ['cocina', '¿Prepara o almacena alimentos?', 'si-no', 'no', true],
+      ['jardin', 'Exterior o jardín', 'jardin', 'sin', true]
     ],
     oficina: [
       ['cuartos', 'Oficinas o espacios a tratar', 'number', 2, true],
+      ['personas', 'Personas que trabajan ahí', 'number', '', true],
+      ['metros', 'Metros cuadrados aproximados', 'number', '', true],
       ['banos', 'Baños', 'number', 1, true],
       ['jardin', 'Exterior o jardín', 'jardin', 'sin', true],
-      ['metros', 'Metros cuadrados (opcional)', 'number', '', false],
       ['cocina', '¿Tiene cocina o comedor?', 'si-no', 'no', true]
     ],
     restaurante: [
@@ -72,6 +75,7 @@
       ['metros', 'Metros cuadrados totales', 'number', '', true],
       ['cocinaMetros', 'Metros cuadrados de cocina', 'number', '', true],
       ['almacenSeco', '¿Tiene almacén seco?', 'si-no', 'si', true],
+      ['barra', '¿Tiene barra o área de bebidas?', 'si-no', 'no', true],
       ['banos', 'Baños', 'number', 1, true],
       ['jardin', 'Terraza o jardín', 'jardin', 'sin', true]
     ],
@@ -81,7 +85,8 @@
       ['mercancia', 'Tipo de mercancía', 'text', '', true],
       ['andenes', 'Número de andenes o accesos', 'number', 1, true],
       ['banos', 'Baños', 'number', 1, true],
-      ['oficinas', '¿Incluye oficinas?', 'si-no', 'no', true]
+      ['oficinas', '¿Incluye oficinas?', 'si-no', 'no', true],
+      ['jardin', 'Exterior o patio de maniobras', 'jardin', 'sin', true]
     ],
     'area-verde': [
       ['metros', 'Metros cuadrados de jardín', 'number', '', true],
@@ -90,11 +95,14 @@
       ['alberca', '¿Tiene alberca?', 'si-no', 'no', true]
     ],
     otro: [
-      ['otroInmueble', '¿Qué tipo de inmueble es?', 'text', '', true, 'Ej. escuela, hotel, salón, industria.'],
+      ['otroInmueble', '¿Qué tipo de inmueble es?', 'text', '', true, 'Ej. escuela, hotel, salón, industria, clínica.'],
+      ['uso', 'Uso principal', 'text', '', true, 'Ej. clases, hospedaje, eventos, producción.'],
       ['metros', 'Metros cuadrados aproximados', 'number', '', true],
-      ['cuartos', 'Espacios a tratar', 'number', '', true],
+      ['niveles', 'Número de niveles', 'number', 1, true],
+      ['cuartos', 'Espacios o áreas a tratar', 'number', '', true],
       ['banos', 'Baños', 'number', 1, true],
-      ['jardin', 'Exterior o jardín', 'jardin', 'sin', true]
+      ['jardin', 'Exterior o jardín', 'jardin', 'sin', true],
+      ['descripcion', 'Describe brevemente el lugar', 'text', '', false, 'Ej. salones, cocina, bodega, patio y oficinas.']
     ]
   };
 
@@ -136,7 +144,8 @@
     otraPlagaWrap.hidden = !plagas.has('otra');
     if (!plagas.size) plagasSeleccionadas.textContent = 'Aún no agregas plagas.';
   }
-  agregarPlaga.addEventListener('click', () => {
+  // Al tocar/seleccionar una plaga se agrega de inmediato como etiqueta con ×.
+  plagaSelect.addEventListener('change', () => {
     if (!plagaSelect.value) return;
     plagas.add(plagaSelect.value);
     plagaSelect.value = '';

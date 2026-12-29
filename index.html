@@ -52,7 +52,8 @@
         <h2>Ubica tu domicilio y cotiza</h2>
         <p class="lead">Aquí irá el buscador con mini mapa. La ubicación se adjuntará solamente cuando decidas enviar la cotización.</p>
 <form class="quote-form" id="cotizador-form">
-  <div class="form-grid">
+  <div class="quote-layout">
+  <div class="form-grid quote-top">
     <div class="field">
       <label for="nombre">Tu nombre (opcional)</label>
       <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Luis">
@@ -64,20 +65,21 @@
   </div>
 
   <!-- TODO-LUIS: reemplazar este espacio por Google Maps con buscador y pin movible. -->
-  <div class="map-placeholder" id="mapa-cotizador">
+  <aside class="map-placeholder" id="mapa-cotizador" aria-label="Mapa de ubicación">
     <div>
       <strong>Aquí irá el mini mapa</strong>
       <p class="help" id="ubicacion-estado">Usa tu ubicación actual para ver el mapa. Después podrás buscar una dirección y mover el pin.</p>
       <button class="btn btn-outline" id="usar-ubicacion" type="button">Usar mi ubicación actual</button>
       <iframe id="mapa-vista" title="Mapa de la ubicación seleccionada" loading="lazy" hidden></iframe>
     </div>
-  </div>
+  </aside>
 
+  <div class="quote-fields">
   <fieldset class="field">
     <legend>¿Qué plagas has visto?</legend>
     <div class="tag-picker">
       <select id="plaga-select" aria-label="Selecciona una plaga para agregarla">
-        <option value="">Selecciona una plaga…</option>
+        <option value="">Toca para agregar una plaga…</option>
         <option value="cucarachas">Cucarachas</option>
         <option value="chinches">Chinches</option>
         <option value="alacranes">Alacranes</option>
@@ -90,7 +92,6 @@
         <option value="pulgas">Pulgas</option>
         <option value="otra">Otra</option>
       </select>
-      <button class="btn btn-outline" id="agregar-plaga" type="button">Agregar</button>
     </div>
     <div class="tag-list" id="plagas-seleccionadas" aria-live="polite"></div>
     <div id="plagas-ocultas"></div>
@@ -128,6 +129,8 @@
   <div class="form-grid" id="campos-inmueble" aria-live="polite"></div>
 
   <button class="btn btn-primary" type="submit">Cotizar</button>
+  </div>
+  </div>
 
   <div class="quote-result" id="cotizacion-resultado" hidden aria-live="polite">
     <strong id="cotizacion-texto"></strong>
