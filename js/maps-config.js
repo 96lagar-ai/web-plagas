@@ -1,3 +1,4 @@
-// TODO-LUIS: pegar aquí la clave de Google Maps cuando esté creada y restringida al dominio.
-// La clave web es visible en el navegador; la protección real es restringirla por dominio y APIs.
+// TODO-LUIS: pegar aquí primero la clave DEMO de Google Maps para probar sin facturación.
+// La clave demo es solo para pruebas, no para publicar la página definitiva.
+// Después se reemplazará por una clave restringida al dominio y a las APIs necesarias.
 window.COPLA_MAPS_API_KEY = '';

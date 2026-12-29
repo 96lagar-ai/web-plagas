@@ -194,4 +194,5 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
 .pest-detail{margin-top:1.5rem}
 
 #mapa-google{width:100%;height:360px;border-radius:var(--radio);margin-top:1rem}
+#direccion-google{display:block;width:100%;color-scheme:light}
 @media(max-width:560px){#mapa-google{height:280px}}
