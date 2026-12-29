@@ -1,0 +1,37 @@
+rules_version = '2';
+
+// Reglas propuestas para reseñas públicas.
+// TODO-LUIS: revisar primero las reglas actuales en Firebase antes de publicar estas.
+// La eliminación por Luis/Gonzalo se hará desde Firebase Console hasta construir el panel con Auth.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /resenas/{resenaId} {
+      allow read: if true;
+
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'nombre', 'zona', 'servicio', 'texto', 'estrellas', 'timestamp'
+        ]) &&
+        request.resource.data.nombre is string &&
+        request.resource.data.nombre.size() <= 60 &&
+        request.resource.data.zona is string &&
+        request.resource.data.zona.size() <= 60 &&
+        request.resource.data.servicio is string &&
+        request.resource.data.servicio.size() <= 80 &&
+        request.resource.data.texto is string &&
+        request.resource.data.texto.size() >= 3 &&
+        request.resource.data.texto.size() <= 800 &&
+        request.resource.data.estrellas is int &&
+        request.resource.data.estrellas >= 1 &&
+        request.resource.data.estrellas <= 5 &&
+        request.resource.data.timestamp == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // Todo lo demás queda cerrado hasta definir el panel privado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

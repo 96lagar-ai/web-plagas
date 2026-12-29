@@ -11,6 +11,8 @@
   <script src="js/cotizador.js" defer></script>
   <script src="js/maps-config.js" defer></script>
   <script src="js/mapa.js" defer></script>
+  <script src="js/firebase-config.js" defer></script>
+  <script type="module" src="js/resenas.js"></script>
 </head>
 <body>
   <!-- Encabezado compartido. Menú final: Inicio, Servicios, Plagas y Contacto. -->
@@ -190,12 +192,62 @@
       </div>
     </section>
 
-    <!-- TODO-LUIS: conectar reseñas de Firebase y promedio combinado con Google. -->
     <section class="section section-white" id="resenas">
       <div class="container reveal">
         <span class="eyebrow">Reseñas</span>
         <h2>Lo que dicen nuestros clientes</h2>
-        <p class="lead">Aquí mostraremos las reseñas de la página y Google con un promedio combinado.</p>
+        <div class="reviews-summary" aria-live="polite">
+          <strong id="promedio-combinado">★ —</strong>
+          <span id="total-combinado">Cargando opiniones…</span>
+          <a href="https://maps.app.goo.gl/eN7FRjRAnjqSqHeg8" target="_blank" rel="noopener">Ver reseñas en Google</a>
+        </div>
+
+        <div class="reviews-carousel" aria-label="Reseñas recientes de la página">
+          <div class="reviews-track" id="lista-resenas" tabindex="0"></div>
+          <div class="reviews-controls">
+            <button class="btn btn-outline" id="resenas-anterior" type="button">Anterior</button>
+            <button class="btn btn-outline" id="resenas-pausa" type="button" aria-pressed="false">Pausar</button>
+            <button class="btn btn-outline" id="resenas-siguiente" type="button">Siguiente</button>
+          </div>
+        </div>
+
+        <form class="review-form" id="resena-form">
+          <h3>Comparte tu experiencia</h3>
+          <p class="help">Tu reseña se publicará de inmediato. Nombre, zona y servicio son opcionales.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="resena-nombre">Nombre (opcional)</label>
+              <input id="resena-nombre" name="nombre" maxlength="60" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="resena-zona">Zona (opcional)</label>
+              <input id="resena-zona" name="zona" maxlength="60" placeholder="Ej. Jiutepec">
+            </div>
+            <div class="field">
+              <label for="resena-servicio">Servicio (opcional)</label>
+              <input id="resena-servicio" name="servicio" maxlength="80" placeholder="Ej. Cucarachas en casa">
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>Calificación</legend>
+            <div class="star-input">
+              <label><input type="radio" name="estrellas" value="1" required> 1 ★</label>
+              <label><input type="radio" name="estrellas" value="2"> 2 ★</label>
+              <label><input type="radio" name="estrellas" value="3"> 3 ★</label>
+              <label><input type="radio" name="estrellas" value="4"> 4 ★</label>
+              <label><input type="radio" name="estrellas" value="5" checked> 5 ★</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="resena-texto">Comentario</label>
+            <textarea id="resena-texto" name="texto" rows="4" maxlength="800" required placeholder="Cuéntanos cómo te fue con el servicio"></textarea>
+          </div>
+          <div class="visually-hidden" aria-hidden="true">
+            <label>No llenar <input name="sitio" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <button class="btn btn-primary" type="submit">Publicar reseña</button>
+          <p class="help" id="resena-estado" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
