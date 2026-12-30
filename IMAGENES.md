@@ -56,3 +56,8 @@ Las cuatro miden 1200×800 px, están optimizadas en WebP por debajo de 160 KB y
 ## Imagen para compartir aprobada
 
 Luis compartió la versión corregida de la imagen social con el logotipo blanco de contorno negro, “En todo Morelos”, “Cotiza ahora mismo” y los números de Cuernavaca y Cuautla. Se recortó de 1344×756 a 1200×630 px y se optimizó a aproximadamente 154 KB como `imagenes/compartir-redes.jpg`. Quedó integrada como `og:image` y `twitter:image` en Inicio, Servicios, Plagas, Contacto y Privacidad. Cuando se confirme el dominio principal, cambiar esas rutas relativas por URL absolutas y agregar `og:url`/canonical.
+
+
+## Fondo del panel aprobado e integrado
+
+Luis aprobó usar su imagen crema con alacrán y cucaracha en mira como fondo del panel. Se integró en dos variantes: `imagenes/panel-fondo.webp` para computadora (1344×756 px) y `imagenes/panel-fondo-movil.webp` para teléfono (900×1600 px), con velo crema para legibilidad, tarjetas casi sólidas, menú lateral oscuro en computadora y menú superior deslizable en teléfono. La integración es solo de presentación/navegación por anclas; se conservaron los IDs existentes y no se modificó `js/panel.js`, Firebase ni reglas.

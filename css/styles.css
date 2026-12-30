@@ -320,3 +320,63 @@ body:has(.invoice-window)::-webkit-scrollbar{display:none}
 .service-image{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center;border-radius:calc(var(--radio) - 4px);margin-bottom:1rem;background:#e7eee9}
 .service-image--equipo{object-position:center 32%}
 @media(max-width:560px){.service-image{aspect-ratio:4/3}}
+
+
+/* Panel COPLA: fondo aprobado por Luis, responsive y sin tocar IDs ni lógica Firebase. */
+body.panel-body{
+  min-height:100vh;
+  background:
+    linear-gradient(90deg,rgba(247,243,236,.78) 0%,rgba(247,243,236,.52) 48%,rgba(247,243,236,.16) 100%),
+    url("../imagenes/panel-fondo.webp") right center / cover no-repeat fixed,
+    var(--crema);
+}
+.panel-page{padding:2.5rem 0 4rem}
+.panel-page .card{background:rgba(255,255,255,.96);backdrop-filter:blur(3px)}
+.panel-login{background:rgba(255,255,255,.97)}
+.panel-sidebar{display:none}
+body.panel-body:has(#panel-app:not([hidden])) .panel-page .container{
+  width:min(1180px,calc(100% - 330px));
+  margin-left:295px;
+  margin-right:auto;
+}
+#panel-app:not([hidden]) .panel-sidebar{
+  position:fixed;inset:0 auto 0 0;z-index:40;width:260px;
+  display:flex;flex-direction:column;padding:2rem 1.25rem;
+  background:rgba(7,43,34,.98);color:#fff;box-shadow:8px 0 28px rgba(11,46,37,.18);
+}
+.panel-sidebar-brand{margin:0;font-size:2.35rem;line-height:1;font-weight:900;letter-spacing:.04em}
+.panel-sidebar-subtitle{margin:.35rem 0 2rem;color:#bed7ca}
+.panel-sidebar-nav{display:grid;gap:.35rem}
+.panel-sidebar-nav a{
+  color:#eef6f1;text-decoration:none;font-weight:750;
+  padding:.72rem .85rem;border-radius:12px;
+}
+.panel-sidebar-nav a:first-child{background:var(--terracota-600);color:#fff}
+.panel-sidebar-nav a:hover,.panel-sidebar-nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+#panel-resumen,#panel-clientes,#panel-recordatorios,#panel-facturacion,#panel-estadisticas,#panel-resenas,#panel-auditoria{scroll-margin-top:1.5rem}
+@media(max-width:900px){
+  body.panel-body{
+    background:
+      linear-gradient(90deg,rgba(247,243,236,.58) 0%,rgba(247,243,236,.28) 100%),
+      url("../imagenes/panel-fondo-movil.webp") center top / cover no-repeat fixed,
+      var(--crema);
+  }
+  .panel-page{padding:1.25rem 0 3rem}
+  .panel-login{margin:2rem auto;padding:1.6rem}
+  body.panel-body:has(#panel-app:not([hidden])) .panel-page .container{
+    width:min(100% - 2rem,1180px);margin-inline:auto;padding-top:132px;
+  }
+  #panel-app:not([hidden]) .panel-sidebar{
+    inset:0 0 auto 0;width:auto;padding:.85rem 1rem .7rem;
+    box-shadow:0 8px 24px rgba(11,46,37,.18);
+  }
+  .panel-sidebar-brand{font-size:1.65rem}
+  .panel-sidebar-subtitle{display:none}
+  .panel-sidebar-nav{
+    display:flex;gap:.4rem;overflow-x:auto;padding:.65rem 0 .2rem;
+    scrollbar-width:none;
+  }
+  .panel-sidebar-nav::-webkit-scrollbar{display:none}
+  .panel-sidebar-nav a{white-space:nowrap;padding:.5rem .7rem;font-size:.92rem}
+  #panel-resumen,#panel-clientes,#panel-recordatorios,#panel-facturacion,#panel-estadisticas,#panel-resenas,#panel-auditoria{scroll-margin-top:150px}
+}
