@@ -387,3 +387,25 @@ body.panel-body:has(#panel-app:not([hidden])) .panel-page .container{
 .hero-sin-imagen h1{margin-inline:auto}
 .hero-sin-imagen p{margin-inline:auto}
 .hero-sin-imagen .hero-actions{justify-content:center}
+
+
+/* Menú con diseño de Luis: logo metálico sin enlace y fondo con ciempiés. */
+.site-header{
+  background:
+    url("../imagenes/fondo-menu-ciempies.webp") center center / cover no-repeat,
+    var(--verde-900);
+}
+.nav-wrap{min-height:88px}
+.brand{cursor:default}
+.brand-logo{width:210px;height:81px;object-fit:contain;object-position:left center}
+.site-nav a{text-shadow:0 1px 5px rgba(0,0,0,.55)}
+@media(max-width:760px){
+  .site-header{
+    background:
+      url("../imagenes/fondo-menu-ciempies-movil.webp") center center / 100% 100% no-repeat,
+      var(--verde-900);
+  }
+  .nav-wrap{min-height:80px}
+  .brand-logo{width:175px;height:68px}
+  .site-nav{top:80px;background:rgba(6,37,30,.98)}
+}
