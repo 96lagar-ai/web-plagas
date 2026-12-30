@@ -61,3 +61,8 @@ Luis compartió la versión corregida de la imagen social con el logotipo blanco
 ## Fondo del panel aprobado e integrado
 
 Luis aprobó usar su imagen crema con alacrán y cucaracha en mira como fondo del panel. Se integró en dos variantes: `imagenes/panel-fondo.webp` para computadora (1344×756 px) y `imagenes/panel-fondo-movil.webp` para teléfono (900×1600 px), con velo crema para legibilidad, tarjetas casi sólidas, menú lateral oscuro en computadora y menú superior deslizable en teléfono. La integración es solo de presentación/navegación por anclas; se conservaron los IDs existentes y no se modificó `js/panel.js`, Firebase ni reglas.
+
+
+## Portada de Inicio
+
+Luis decidió retirar de Inicio la imagen generada del técnico (`portada-tecnico.webp`). Se eliminó el bloque `figure.hero-media` y la clase de dos columnas; el texto y botones quedaron centrados con `hero-sin-imagen`. El archivo de imagen se conserva en la carpeta/respaldo por si se necesita después.
