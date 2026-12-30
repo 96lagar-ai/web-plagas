@@ -78,3 +78,11 @@ Luis aprobó integrar su diseño `barra.png`. El logo metálico plateado con mir
 Luis decidió quitar el banner COPLA de Inicio. Se eliminaron la sección `home-banner` y sus estilos; los archivos `banner-inicio-copla.webp` y `banner-inicio-copla-960.webp` se conservan en carpeta/respaldo por si se necesitan después.
 
 Luis pidió mover el logo del menú a la izquierda para que no se encime con el ciempiés. La barra usa un contenedor más ancho (96%, máximo 1280 px), el logo queda pegado al borde izquierdo y el ciempiés de ambos fondos se desplazó a la derecha.
+
+
+## Fondo de Inicio — 2026-12-30
+
+- Original aportado por Luis: `fondo-negro.jpeg`.
+- `imagenes/fondo-inicio-negro.webp`: 1600×900, fondo de computadora para la sección 2 de Inicio.
+- `imagenes/fondo-inicio-negro-movil.webp`: 900×1300, recorte vertical para teléfono con el motivo arriba y zona oscura para el texto.
+- Ambos se usan con velo oscuro en CSS para mantener legible el título, eslogan, resumen, tipos de servicio y botones.
