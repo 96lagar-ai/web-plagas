@@ -5,6 +5,8 @@ const form = document.getElementById('invoice-form');
 const status = document.getElementById('invoice-status');
 const fields = ['nombre','telefono','zona','direccion','rfc','razonSocial','regimenFiscal','codigoPostal','usoCfdi','correoFacturacion','notas'];
 form.addEventListener('submit', async (event) => {
+  form.classList.add('show-invalid');
+  if (!form.checkValidity()) { event.preventDefault(); form.reportValidity(); return; }
   event.preventDefault();
   if (document.getElementById('inv-website').value) return;
   const last = Number(localStorage.getItem('copla-facturacion-ultimo') || 0);
@@ -28,6 +30,10 @@ form.addEventListener('submit', async (event) => {
     const db = getFirestore(initializeApp(config));
     const ref = await addDoc(collection(db, 'solicitudes_facturacion'), data);
     localStorage.setItem('copla-facturacion-ultimo', String(Date.now()));
-    form.reset(); status.textContent = `Datos recibidos. Tu referencia es ${ref.id.slice(-6).toUpperCase()}. Revisaremos tu solicitud de facturación.`;
+    form.reset(); form.classList.remove('show-invalid');
+    status.textContent = `Datos recibidos. Tu referencia es ${ref.id.slice(-6).toUpperCase()}. Revisaremos tu solicitud de facturación.`;
+    if (new URLSearchParams(location.search).has('modal')) {
+      setTimeout(() => parent.postMessage('copla-facturacion-enviada', location.origin), 1600);
+    }
   } catch { status.textContent = 'No se pudieron enviar los datos. Inténtalo de nuevo o contáctanos por WhatsApp.'; }
 });

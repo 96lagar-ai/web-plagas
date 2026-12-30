@@ -125,7 +125,11 @@ function resetClientForm() {
 }
 async function selectClient(client) {
   selectedClient = client; $('client-id').value = client.id;
-  clientFields.forEach((f) => { $(`client-${f}`).value = client[f] || (f === 'requiereFactura' ? 'no' : ''); });
+  clientFields.forEach((f) => {
+    const el = $(`client-${f}`); const val = client[f] || (f === 'requiereFactura' ? 'no' : '');
+    if (el.tagName === 'SELECT' && val && ![...el.options].some(o => o.value === val)) el.add(new Option(val, val));
+    el.value = val;
+  });
   $('client-form-title').textContent = `Editar cliente: ${client.nombre || ''}`;
   $('client-delete').hidden = false; $('services-section').hidden = false;
   $('service-fecha').value = todayInputValue();
