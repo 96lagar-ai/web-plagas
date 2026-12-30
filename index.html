@@ -112,25 +112,21 @@
 
   <div class="quote-fields">
   <fieldset class="field">
-    <legend>¿Qué plagas has visto?</legend>
-    <div class="tag-picker">
-      <select id="plaga-select" aria-label="Selecciona una plaga para agregarla">
-        <option value="">Toca para agregar una plaga…</option>
-        <option value="cucarachas">Cucarachas</option>
-        <option value="chinches">Chinches</option>
-        <option value="alacranes">Alacranes</option>
-        <option value="hormigas">Hormigas</option>
-        <option value="aranas">Arañas</option>
-        <option value="mosquitos">Mosquitos</option>
-        <option value="moscas">Moscas</option>
-        <option value="termitas">Termitas</option>
-        <option value="roedores">Roedores</option>
-        <option value="pulgas">Pulgas</option>
-        <option value="otra">Otra</option>
-      </select>
+    <legend>¿Qué plagas has visto? *</legend>
+<div class="pest-choice-grid" id="plagas-opciones">
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="cucarachas"> <span>Cucarachas</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="chinches"> <span>Chinches</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="alacranes"> <span>Alacranes</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="hormigas"> <span>Hormigas</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="aranas"> <span>Arañas</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="mosquitos"> <span>Mosquitos</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="moscas"> <span>Moscas</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="termitas"> <span>Termitas</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="roedores"> <span>Roedores</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="pulgas"> <span>Pulgas</span></label>
+      <label class="pest-choice"><input type="checkbox" name="plagas" value="otra"> <span>Otra</span></label>
     </div>
-    <div class="tag-list" id="plagas-seleccionadas" aria-live="polite"></div>
-    <div id="plagas-ocultas"></div>
+    <p class="help">Selecciona una o más.</p>
     <div class="field" id="otra-plaga-wrap" hidden>
       <label for="otra-plaga">¿Cuál otra plaga?</label>
       <input id="otra-plaga" name="otraPlaga" type="text" placeholder="Escribe la plaga">

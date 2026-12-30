@@ -433,3 +433,11 @@ body.panel-body:has(#panel-app:not([hidden])) .panel-page .container{
 #preguntas details p{margin:.65rem 0 0}
 .card .eyebrow{font-size:.82rem}
 @media (max-width:760px){#preguntas .container{grid-template-columns:1fr}}
+
+/* Plagas siempre visibles para seleccionar sin abrir un menú. */
+.pest-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-bottom:.65rem}
+.pest-choice{display:flex;align-items:center;gap:.5rem;background:var(--crema);border:1px solid var(--borde);border-radius:999px;padding:.65rem .8rem;font-weight:700;cursor:pointer}
+.pest-choice input{width:auto;min-height:auto;accent-color:var(--verde-700)}
+.pest-choice:has(input:checked){background:var(--verde-900);border-color:var(--verde-900);color:#fff}
+.pest-choice:has(input:focus-visible){outline:3px solid var(--terracota-500);outline-offset:2px}
+@media (max-width:640px){.pest-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

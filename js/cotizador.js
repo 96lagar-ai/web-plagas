@@ -12,9 +12,7 @@
   const estadoUbicacion = document.getElementById('ubicacion-estado');
   const botonUbicacion = document.getElementById('usar-ubicacion');
   const mapaVista = document.getElementById('mapa-vista');
-  const plagaSelect = document.getElementById('plaga-select');
-  const plagasSeleccionadas = document.getElementById('plagas-seleccionadas');
-  const plagasOcultas = document.getElementById('plagas-ocultas');
+  const plagaOpciones = [...document.querySelectorAll('input[name="plagas"]')];
   const otraPlagaWrap = document.getElementById('otra-plaga-wrap');
   const camposInmueble = document.getElementById('campos-inmueble');
 
@@ -140,34 +138,13 @@
   form.addEventListener('change', invalidarResultado);
 
   function pintarPlagas() {
-    plagasSeleccionadas.replaceChildren();
-    plagasOcultas.replaceChildren();
-    plagas.forEach((valor) => {
-      const tag = document.createElement('span');
-      tag.className = 'tag';
-      tag.append(document.createTextNode(NOMBRES_PLAGAS[valor]));
-      const quitar = document.createElement('button');
-      quitar.type = 'button';
-      quitar.textContent = '×';
-      quitar.setAttribute('aria-label', `Quitar ${NOMBRES_PLAGAS[valor]}`);
-      quitar.addEventListener('click', () => { plagas.delete(valor); pintarPlagas(); invalidarResultado(); });
-      tag.append(quitar);
-      plagasSeleccionadas.append(tag);
-
-      const oculto = document.createElement('input');
-      oculto.type = 'hidden'; oculto.name = 'plagas'; oculto.value = valor;
-      plagasOcultas.append(oculto);
-    });
+    plagaOpciones.forEach((opcion) => { opcion.checked = plagas.has(opcion.value); });
     otraPlagaWrap.hidden = !plagas.has('otra');
-    if (!plagas.size) plagasSeleccionadas.textContent = 'Aún no agregas plagas.';
   }
-  // Al tocar/seleccionar una plaga se agrega de inmediato como etiqueta con ×.
-  plagaSelect.addEventListener('change', () => {
-    if (!plagaSelect.value) return;
-    plagas.add(plagaSelect.value);
-    plagaSelect.value = '';
+  plagaOpciones.forEach((opcion) => opcion.addEventListener('change', () => {
+    if (opcion.checked) plagas.add(opcion.value); else plagas.delete(opcion.value);
     pintarPlagas();
-  });
+  }));
   pintarPlagas();
 
   function crearCampo([nombre, etiqueta, tipo, valor, requerido, ayuda]) {
@@ -251,10 +228,10 @@
     const listaPlagas = [...plagas];
 
     if (!direccion || !listaPlagas.length || (listaPlagas.includes('otra') && !otraPlaga)) {
-      textoResultado.textContent = !direccion ? 'Escribe una dirección o referencia para continuar.' : !listaPlagas.length ? 'Agrega al menos una plaga.' : 'Escribe cuál es la otra plaga.';
+      textoResultado.textContent = !direccion ? 'Escribe una dirección o referencia para continuar.' : !listaPlagas.length ? 'Selecciona al menos una plaga.' : 'Escribe cuál es la otra plaga.';
       enlaceWhatsApp.hidden = true;
       resultado.hidden = false;
-      const objetivo = !direccion ? document.getElementById('direccion') : !listaPlagas.length ? plagaSelect : document.getElementById('otra-plaga');
+      const objetivo = !direccion ? document.getElementById('direccion') : !listaPlagas.length ? plagaOpciones[0] : document.getElementById('otra-plaga');
       objetivo.focus({ preventScroll: true });
       objetivo.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
