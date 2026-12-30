@@ -16,7 +16,6 @@ const google = window.COPLA_GOOGLE_REVIEWS || { average: 0, count: 0 };
 let db;
 
 function mensaje(texto) {
-  document.querySelector('.reviews-controls').hidden = true;
   lista.replaceChildren();
   const p = document.createElement('p');
   p.className = 'help';
@@ -80,7 +79,6 @@ async function cargar() {
     ]);
 
     lista.replaceChildren();
-    document.querySelector('.reviews-controls').hidden = recientes.size < 2;
     if (recientes.empty) mensaje('Sé la primera persona en compartir tu experiencia en la página.');
     recientes.forEach((doc) => lista.appendChild(tarjeta(doc.data())));
 
@@ -142,31 +140,25 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
-// Carrusel accesible: controles manuales, pausa y respeto a movimiento reducido.
-const pausa = document.getElementById('resenas-pausa');
-let pausado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function pintarPausa() {
-  pausa.textContent = pausado ? 'Reanudar' : 'Pausar';
-  pausa.setAttribute('aria-pressed', String(pausado));
-}
-function mover(direccion) {
+// Carrusel automático sin botones: pausa al pasar cursor/enfocar y respeta movimiento reducido.
+const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mover() {
   const tarjetaAncho = lista.querySelector('.review-card')?.offsetWidth || 320;
-  lista.scrollBy({ left: direccion * (tarjetaAncho + 16), behavior: pausado ? 'auto' : 'smooth' });
+  if (lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 8) {
+    lista.scrollTo({ left: 0, behavior: 'smooth' });
+  } else {
+    lista.scrollBy({ left: tarjetaAncho + 16, behavior: 'smooth' });
+  }
 }
-document.getElementById('resenas-anterior').addEventListener('click', () => mover(-1));
-document.getElementById('resenas-siguiente').addEventListener('click', () => mover(1));
-pausa.addEventListener('click', () => { pausado = !pausado; pintarPausa(); });
 lista.addEventListener('mouseenter', () => { lista.dataset.hover = '1'; });
 lista.addEventListener('mouseleave', () => { delete lista.dataset.hover; });
 lista.addEventListener('focusin', () => { lista.dataset.hover = '1'; });
 lista.addEventListener('focusout', () => { delete lista.dataset.hover; });
+lista.addEventListener('touchstart', () => { lista.dataset.hover = '1'; }, { passive: true });
+lista.addEventListener('touchend', () => { setTimeout(() => delete lista.dataset.hover, 4000); }, { passive: true });
 setInterval(() => {
-  if (pausado || lista.dataset.hover || document.hidden) return;
-  if (lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 8) {
-    lista.scrollTo({ left: 0, behavior: 'smooth' });
-  } else {
-    mover(1);
-  }
-}, 6000);
-pintarPausa();
+  if (movimientoReducido || lista.dataset.hover || document.hidden) return;
+  if (lista.querySelectorAll('.review-card').length < 2) return;
+  mover();
+}, 5000);
 cargar();
