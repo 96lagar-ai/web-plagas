@@ -15,7 +15,7 @@
 1. Firebase Console → proyecto `web-exterminador` → Authentication → Comenzar.
 2. Método de acceso → Correo electrónico/contraseña → Habilitar.
 3. Usuarios → Agregar usuario: crear la cuenta de Luis y, cuando corresponda, la de Gonzalo. Usar contraseñas fuertes y distintas; no compartirlas por chat.
-4. En `firestore.rules`, reemplazar `correo-luis@ejemplo.com` y `correo-gonzalo@ejemplo.com` por esos correos exactos.
+4. Las cuentas autorizadas son `luis@copla.com` y `gonzalo@copla.com`, ya escritas en `firestore.rules`. Son identificadores de acceso; la recuperación por correo solo funcionará si esos buzones existen. Si se olvida una contraseña, se puede restablecer desde Firebase Authentication → Usuarios → menú del usuario.
 5. Firestore Database → Reglas → pegar todo `firestore.rules` → Publicar.
 6. En la copia local, Git Pull, abrir `panel/index.html` con Live Server e iniciar sesión.
 7. Crear un cliente de prueba, registrar un servicio, cerrar sesión y volver a entrar. Después eliminar el cliente de prueba desde el panel.

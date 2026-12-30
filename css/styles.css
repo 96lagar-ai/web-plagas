@@ -248,3 +248,13 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
 .consent-row { display: flex; gap: .6rem; align-items: flex-start; }
 .consent-row input { width: auto; min-height: auto; margin-top: .25rem; }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Acceso vertical del panel, estilo tarjeta centrada. */
+.panel-login { max-width: 430px; margin: 4rem auto; padding: 2.25rem; text-align: center; }
+.panel-brand { margin: 0; color: var(--verde-900); font-size: 2.6rem; font-weight: 900; letter-spacing: .04em; }
+.panel-login h1 { margin: .35rem 0 1.75rem; font-size: 1.25rem; color: var(--carbon); }
+.login-form { display: grid; gap: 1rem; text-align: left; }
+.login-submit { width: 100%; justify-content: center; }
+.login-reset { border: 0; background: none; color: var(--terracota-600); font: inherit; font-weight: 700; cursor: pointer; }
+.panel-back { margin-bottom: 0; }
+#login-status { color: #9b2c2c; font-weight: 700; }

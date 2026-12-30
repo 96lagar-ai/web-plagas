@@ -247,7 +247,20 @@ async function init() {
   $('login-form').addEventListener('submit', async (event) => {
     event.preventDefault(); loginStatus.textContent = 'Entrando…';
     try { await signInWithEmailAndPassword(auth, text($('login-email').value), $('login-password').value); }
-    catch { loginStatus.textContent = 'No se pudo entrar. Revisa correo, contraseña y que la cuenta exista en Firebase Authentication.'; }
+    catch (error) {
+      const mensajes = {
+        'auth/invalid-credential': 'Correo o contraseña incorrectos.',
+        'auth/wrong-password': 'Contraseña incorrecta.',
+        'auth/user-not-found': 'Ese correo no existe en Firebase Authentication.',
+        'auth/invalid-email': 'El correo no tiene un formato válido.',
+        'auth/operation-not-allowed': 'El acceso con correo y contraseña no está habilitado en Firebase Authentication.',
+        'auth/unauthorized-domain': 'Este dominio no está autorizado en Firebase Authentication.',
+        'auth/network-request-failed': 'No hubo conexión con Firebase. Revisa tu internet.',
+        'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos.',
+        'auth/user-disabled': 'Esta cuenta está deshabilitada en Firebase.'
+      };
+      loginStatus.textContent = `${mensajes[error.code] || 'No se pudo entrar.'} (${error.code || 'sin código'})`;
+    }
   });
   $('reset-password').addEventListener('click', async () => {
     const email = text($('login-email').value);

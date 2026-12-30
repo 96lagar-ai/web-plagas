@@ -13,25 +13,21 @@
 <body>
   <main class="section panel-page" id="contenido">
     <div class="container">
-      <p><a href="../index.html">← Volver a Inicio</a></p>
-      <h1>Panel privado COPLA</h1>
-      <p class="lead">Clientes, facturación, servicios, recordatorios, estadísticas y reseñas. Solo Luis y Gonzalo deben tener acceso.</p>
-
       <section class="card panel-login" id="panel-login" aria-labelledby="login-title">
-        <h2 id="login-title">Iniciar sesión</h2>
-        <form id="login-form" class="form-grid">
+        <p class="panel-brand">COPLA</p>
+        <h1 id="login-title">Panel de uso exclusivo para técnicos</h1>
+        <form id="login-form" class="login-form">
           <div class="field"><label for="login-email">Correo</label><input id="login-email" type="email" autocomplete="username" required></div>
           <div class="field"><label for="login-password">Contraseña</label><input id="login-password" type="password" autocomplete="current-password" required></div>
-          <div class="panel-actions">
-            <button class="btn btn-primary" type="submit">Entrar</button>
-            <button class="btn btn-ghost btn-dark" id="reset-password" type="button">Olvidé mi contraseña</button>
-          </div>
+          <button class="btn btn-primary login-submit" type="submit">Entrar</button>
+          <button class="login-reset" id="reset-password" type="button">Olvidé mi contraseña</button>
         </form>
         <p id="login-status" role="status" aria-live="polite"></p>
-        <p class="help">No hay registro público. Las cuentas se crean manualmente en Firebase Authentication.</p>
+        <p class="panel-back"><a href="../index.html">Volver a Inicio</a></p>
       </section>
 
       <section id="panel-app" hidden>
+        <h1>Panel COPLA</h1>
         <div class="panel-toolbar card">
           <p>Sesión: <strong id="panel-user"></strong></p>
           <div class="panel-actions">

@@ -1,16 +1,15 @@
 rules_version = '2';
 
 // COPLA: reseñas públicas + panel privado.
-// TODO-LUIS: reemplazar los dos correos de ejemplo por los correos reales
-// de las cuentas de Luis y Gonzalo en Firebase Authentication ANTES de publicar.
-// Sin ese cambio, el panel podrá iniciar sesión pero Firestore negará los datos.
+// Cuentas autorizadas creadas por Luis el 2026-12-29.
+// Publicar estas reglas en Firestore para que el panel pueda leer los datos.
 service cloud.firestore {
   match /databases/{database}/documents {
     function esAdmin() {
       return request.auth != null &&
         request.auth.token.email in [
-          'correo-luis@ejemplo.com',
-          'correo-gonzalo@ejemplo.com'
+          'luis@copla.com',
+          'gonzalo@copla.com'
         ];
     }
     function texto(valor, maximo) {
