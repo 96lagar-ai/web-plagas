@@ -13,7 +13,7 @@ Antes de subir los cambios a GitHub, revisaremos cada punto y marcaremos lo comp
 - [x] La ubicación del mapa solo se adjuntará cuando el visitante pulse **Cotizar**.
 - [x] La cotización se mostrará como: **Cotización estimada: A partir de X–Y MXN.**
 - [x] Se aclarará que el precio exacto requiere contactar al negocio.
-- [x] Se incluirán Cuernavaca, Cuautla y alrededores aunque falten datos por confirmar.
+- [x] Cobertura pública en todo Morelos; desglose solo con municipios principales.
 - [x] Todo dato faltante se marcará con `TODO-LUIS` en el código y en este archivo.
 
 ## 1. Marca y datos generales
@@ -23,10 +23,10 @@ Antes de subir los cambios a GitHub, revisaremos cada punto y marcaremos lo comp
 - [ ] Crear o confirmar correo definitivo de COPLA. Mientras tanto se usará un correo provisional inventado y se marcará con `TODO-LUIS` en el código.
 - [x] Facebook seguirá temporalmente como **PlagasCuernavaca**; marcar con `TODO-LUIS` para sustituirlo cuando se trabaje la página.
 - [x] Instagram seguirá temporalmente como **@luis.plagas**; marcar con `TODO-LUIS` para sustituirlo cuando se trabaje la cuenta.
-- [x] Se mostrarán dos teléfonos visibles: uno para el área Cuautla y otro para el área Cuernavaca.
-- [x] El botón fijo de WhatsApp usará por defecto el número del área Cuernavaca.
+- [x] Se mostrarán dos teléfonos visibles sin etiqueta de ciudad; la división de zonas es interna.
+- [x] El botón fijo de WhatsApp usará por defecto el número principal 777 363 8388.
 - [x] Cada cotización se enviará al área operativa más cercana según la ubicación fijada en el mapa; no se alternará ni duplicará.
-- [x] Luis atiende el área Cuautla y alrededores; Gonzalo atiende el área Cuernavaca y alrededores.
+- [x] Luis y Gonzalo se reparten internamente las solicitudes según ubicación, agenda y disponibilidad.
 - [x] Ambos números tienen WhatsApp activo.
 - [x] Horario principal: lunes a viernes de 8:00 a 18:00 h y sábado de 9:00 a 16:00 h.
 - [x] Se aceptan servicios fuera del horario principal agendando con anticipación.
@@ -39,22 +39,22 @@ Antes de subir los cambios a GitHub, revisaremos cada punto y marcaremos lo comp
 
 ## 2. Cobertura
 
-### Cuernavaca y alrededores
+### Base operativa poniente/centro (interna)
 
 - [x] Base operativa aproximada: Hospital General Regional No. 1, entre Cuernavaca centro y Jiutepec centro.
 - [x] Radio de referencia: aproximadamente 15 km desde esa base.
-- [x] Lista pública aprobada: Cuernavaca, Jiutepec, Emiliano Zapata, Temixco, Tepoztlán, Huitzilac y zonas cercanas de Xochitepec.
+- [x] Referencia interna: Cuernavaca, Jiutepec, Emiliano Zapata, Temixco, Tepoztlán, Huitzilac y Xochitepec.
 - [x] Atención según agenda; no habrá días ni rutas públicas fijas por ahora.
 - [x] La página no calculará ni mostrará cargo por distancia.
 - [x] Estar fuera del radio no rechazará la solicitud.
 
-### Cuautla y oriente de Morelos
+### Base operativa oriente (interna)
 
 - [x] Municipios y zonas confirmados: Cuautla, Ciudad Ayala, Yecapixtla, Oaxtepec, Lomas de Cocoyoc, Yautepec, Atlatlahucan y Tlayacapan.
 - [x] Base operativa aproximada de Luis: Hacienda San Carlos Borromeo, en San Carlos/Los Arcos, Yautepec.
 - [x] Atención general según agenda; Luis podrá organizar internamente rutas o días por distancia.
 - [x] La página no calculará ni mostrará cargo por distancia.
-- [x] La cobertura de Cuautla se mostrará activa desde ahora. Las solicitudes llegarán siempre a Luis si corresponden a su área, aunque todavía no esté listo.
+- [x] La cobertura pública se muestra para todo Morelos. La asignación entre Luis y Gonzalo es interna.
 - [ ] Completar datos que dependan de la reunión con Gonzalo.
 - [ ] Confirmar licencia sanitaria y responsable técnico aplicables.
 - [ ] Confirmar certificados foliados y condiciones para negocios.
@@ -79,8 +79,8 @@ Antes de subir los cambios a GitHub, revisaremos cada punto y marcaremos lo comp
 - [ ] Restringir la clave al dominio de la página.
 - [ ] Restringir la clave solo a las APIs necesarias.
 - [ ] Configurar cuotas y alertas de gasto.
-- [x] Base de Cuernavaca: Hospital General Regional No. 1, con radio aproximado de 15 km.
-- [x] Base de Cuautla: Hacienda San Carlos Borromeo, San Carlos/Los Arcos, Yautepec.
+- [x] Base interna poniente/centro: Hospital General Regional No. 1, con radio aproximado de 15 km.
+- [x] Base interna oriente: Hacienda San Carlos Borromeo, San Carlos/Los Arcos, Yautepec.
 - [x] La ubicación se comparará con ambas bases para enviarla al área más cercana.
 - [x] Fuera de cobertura no se rechazará; se mostrará que se contactará lo más pronto posible.
 - [x] El cliente podrá buscar dirección exacta o un lugar de referencia.
@@ -164,7 +164,7 @@ Información recibida el 2026-12-29:
 - [x] Mayoreo para cualquier persona que lo solicite: $85 MXN por litro desde exactamente 5 litros y $75 MXN por litro desde exactamente 10 litros. Aplica igual al producto verde y azul y a cualquier presentación, según total de litros.
 - [x] Para cantidades grandes se podrá considerar descuento adicional y entrega en cubeta o bidones de 10 litros.
 - [x] Por el momento no se enlazará página de puntos de venta; la venta será bajo pedido por WhatsApp indicando tipo de producto, cantidad y ubicación. Próximamente Mercado Libre.
-- [x] Disponibilidad en Cuernavaca y Cuautla. Pedidos por WhatsApp; entrega sin costo al día siguiente si la agenda lo permite y máximo en 2 a 3 días según carga de trabajo. En compra mínima lejana se entregará cuando convenga por ruta/distancia; si está cerca, en corto tiempo. Pedidos de mayoreo tendrán prioridad de entrega donde indique el cliente.
+- [x] Disponibilidad pública en todo Morelos, según ubicación, ruta y agenda. Pedidos por WhatsApp; entrega sin costo al día siguiente si la agenda lo permite y máximo en 2 a 3 días según carga de trabajo. En compra mínima lejana se entregará cuando convenga por ruta/distancia; si está cerca, en corto tiempo. Pedidos de mayoreo tendrán prioridad de entrega donde indique el cliente.
 - [ ] Confirmar zonas exactas de entrega y pago anticipado o contra entrega.
 - [x] El producto llevará la marca COPLA, igual que la página principal.
 - [x] Reaplicación recomendada: cada semana en áreas de alta actividad, monitorear y después espaciar a cada 15 días o hasta un mes según reaparezca actividad. Un litro puede durar aproximadamente 1 a 2 meses según áreas/actividad, o más de 2 meses con uso esporádico y moderado.
