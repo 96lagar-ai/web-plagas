@@ -12,11 +12,11 @@ Cuando una regla cambie, se debe actualizar este archivo y también el comentari
 - Facebook seguirá temporalmente como **PlagasCuernavaca**, marcado con `TODO-LUIS`.
 - Instagram seguirá temporalmente como **@luis.plagas**, marcado con `TODO-LUIS`.
 - El correo definitivo está pendiente. Cualquier correo provisional debe marcarse con `TODO-LUIS` y no publicarse hasta confirmar que el dominio y buzón existen y pertenecen a COPLA.
-- Se mostrarán dos teléfonos visibles, uno por área.
-- Luis atiende **Cuautla y alrededores**.
-- Gonzalo atiende **Cuernavaca y alrededores**.
+- Se mostrarán dos teléfonos visibles sin etiquetarlos por ciudad.
+- Mensaje público de cobertura: **todo el estado de Morelos**. No se presentará el servicio como limitado a Cuernavaca y Cuautla, para no desanimar a clientes de otros municipios.
+- Internamente, Luis y Gonzalo se reparten las solicitudes según ubicación, agenda y disponibilidad.
 - Ambos números tienen WhatsApp activo.
-- El botón fijo de WhatsApp usa por defecto el número de Cuernavaca.
+- El botón fijo de WhatsApp usa por defecto el número principal 777 363 8388.
 - Horario principal: lunes a viernes de 8:00 a 18:00 h y sábado de 9:00 a 16:00 h.
 - Se aceptan servicios fuera del horario principal agendando con anticipación.
 - Las dudas y cotizaciones pueden solicitarse a cualquier hora.
@@ -28,24 +28,26 @@ Cuando una regla cambie, se debe actualizar este archivo y también el comentari
 
 ## 2. Cobertura y asignación de solicitudes
 
-### Área Cuernavaca
+### Base operativa poniente/centro (interna)
 
 - Base operativa aproximada: Hospital General Regional No. 1.
 - Radio de referencia: aproximadamente 15 km.
-- Lista pública aprobada: Cuernavaca, Jiutepec, Emiliano Zapata, Temixco, Tepoztlán, Huitzilac y zonas cercanas de Xochitepec.
+- Referencia interna de municipios cercanos: Cuernavaca, Jiutepec, Emiliano Zapata, Temixco, Tepoztlán, Huitzilac y Xochitepec.
 - La lista no significa que todo el territorio de cada municipio esté automáticamente cubierto; el radio es una referencia operativa.
 
-### Área Cuautla
+### Base operativa oriente (interna)
 
 - Base operativa aproximada de Luis: Hacienda San Carlos Borromeo, San Carlos/Los Arcos, Yautepec.
-- Municipios y zonas confirmados: Cuautla, Ciudad Ayala, Yecapixtla, Oaxtepec, Lomas de Cocoyoc, Yautepec, Atlatlahucan y Tlayacapan.
-- La cobertura se mostrará activa desde ahora.
+- Referencia interna de municipios cercanos: Cuautla, Ciudad Ayala, Yecapixtla, Oaxtepec, Lomas de Cocoyoc, Yautepec, Atlatlahucan y Tlayacapan.
 
 ### Reglas comunes
 
+- En textos públicos se dirá que COPLA cubre **todo Morelos**. Cuando se desglose cobertura, se mostrarán solo municipios principales: Cuernavaca, Jiutepec, Temixco, Emiliano Zapata, Xochitepec, Tepoztlán, Yautepec, Cuautla, Yecapixtla, Ciudad Ayala, Tlayacapan, Atlatlahucan, Jojutla, Zacatepec, Puente de Ixtla y Tlaltizapán.
+- Cuernavaca y Cuautla pueden aparecer dentro de esa lista de municipios, pero no como límite del servicio ni como etiquetas de teléfonos/botones.
+
 - La atención será según agenda. No habrá días ni rutas públicas fijas por ahora.
 - Luis podrá organizar internamente rutas o días para su área.
-- Cada solicitud llegará siempre a la persona del área más cercana según el punto del mapa.
+- Cada solicitud con pin llegará internamente a la persona cuya base esté más cercana según el punto del mapa. Sin pin, llegará al número principal y se canalizará internamente.
 - No habrá excepciones por preparación o disponibilidad: si Luis o Gonzalo no está listo o disponible, se cubrirán internamente después de recibir la solicitud.
 - Ninguna ubicación será rechazada automáticamente por estar fuera de cobertura.
 - La página no calculará ni mencionará cargo por traslado.
@@ -54,7 +56,7 @@ Cuando una regla cambie, se debe actualizar este archivo y también el comentari
 
 ## 3. Cotizador con mapa
 
-- La página se enfoca primero en la marca y el servicio; no habrá botones para elegir Cuernavaca o Cuautla.
+- La página se enfoca primero en la marca y el servicio; no habrá botones ni selector para elegir ciudad o área.
 - El cliente podrá buscar su dirección exacta o un lugar de referencia.
 - Podrá mover el pin para ajustar la ubicación.
 - Habrá botón **Usar mi ubicación actual**.

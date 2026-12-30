@@ -297,28 +297,21 @@
     textoResultado.textContent = estimacionTexto;
     // Estadística agregada sin datos personales ni ubicación exacta.
     window.dispatchEvent(new CustomEvent('copla:cotizacion', { detail: {
-      area: areaMasCercana()?.nombre || String(datos.get('areaManual') || 'Sin ubicación'), tipoInmueble: tipo,
+      area: areaMasCercana()?.nombre || 'Sin ubicación', tipoInmueble: tipo,
       plagas: listaPlagas, nivel, revisionManual, rangoMin, rangoMax
     } }));
     resultado.hidden = false;
-    const area = areaMasCercana() || AREAS.find(a => a.nombre === String(datos.get('areaManual') || ''));
+    const area = areaMasCercana() || AREAS[0]; // Sin pin: número principal; canalización interna posterior.
     const saludo = nombre ? `Hola, soy ${nombre} y` : 'Hola,';
     const ubicacionTexto = ubicacion ? `\nUbicación: https://www.google.com/maps?q=${ubicacion.lat},${ubicacion.lng}` : '';
     const mensaje = `${saludo} me interesa cotizar ${tipoTexto.toLowerCase()}. ${detalles}. ` +
       `He visto ${plagasTexto}, y considero que el nivel de infestación es ${nivel}. ` +
       `Dirección o referencia: ${direccion}. ${estimacionTexto}${ubicacionTexto}`;
 
-    if (area) {
-      enlaceWhatsApp.href = `https://wa.me/${area.telefono}?text=${encodeURIComponent(mensaje)}`;
-      enlaceWhatsApp.textContent = `Enviar cotización por WhatsApp a ${area.nombre}`;
-      enlaceWhatsApp.removeAttribute('aria-disabled');
-      enlaceWhatsApp.hidden = false;
-    } else {
-      enlaceWhatsApp.removeAttribute('href');
-      enlaceWhatsApp.textContent = 'Elige Cuernavaca o Cuautla en “Área si no marcas pin” y vuelve a cotizar';
-      enlaceWhatsApp.setAttribute('aria-disabled', 'true');
-      enlaceWhatsApp.hidden = false;
-    }
+    enlaceWhatsApp.href = `https://wa.me/${area.telefono}?text=${encodeURIComponent(mensaje)}`;
+    enlaceWhatsApp.textContent = 'Enviar cotización por WhatsApp';
+    enlaceWhatsApp.removeAttribute('aria-disabled');
+    enlaceWhatsApp.hidden = false;
     resultadoVigente = true;
     resultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });

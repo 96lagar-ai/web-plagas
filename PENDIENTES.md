@@ -268,3 +268,11 @@ Bloques 1 a 9 cerrados en definición el 2026-12-29. Las dudas nuevas se resolve
 - [ ] Revisar ortografía y enlaces.
 - [ ] Confirmar qué pendientes pueden publicarse y cuáles deben ocultarse.
 - [ ] Subir cambios a GitHub solo después de esta revisión.
+
+
+## Corrección de cobertura pública — 2026-12-30
+
+- [x] El mensaje público cambió a cobertura en **todo el estado de Morelos**.
+- [x] Se retiraron las etiquetas Cuernavaca/Cuautla de hero, cotizador, tarjetas, botones, teléfonos y pie.
+- [x] El desglose público muestra solo municipios principales; Cuernavaca y Cuautla quedan únicamente como municipios dentro de la lista.
+- [x] Sin pin, la cotización se envía al número principal y se canaliza internamente; con pin se mantiene la asignación interna por cercanía.
