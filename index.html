@@ -78,7 +78,7 @@
       <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Luis">
     </div>
     <div class="field">
-      <label for="direccion">Dirección, colonia o referencia</label>
+      <label for="direccion">1. Busca tu dirección · 2. Confirma o corrige la dirección marcada</label>
       <div id="buscador-google"></div>
       <input id="direccion" name="direccion" type="text" required placeholder="Aquí aparecerá la dirección del pin; puedes corregirla">
       <p class="help">Busca arriba o mueve el pin. La dirección marcada aparecerá en el segundo recuadro. Si no marcas pin, elige tu área para enviar por WhatsApp.</p>
@@ -255,12 +255,12 @@
               <label><input type="radio" name="estrellas" value="2"> 2 ★</label>
               <label><input type="radio" name="estrellas" value="3"> 3 ★</label>
               <label><input type="radio" name="estrellas" value="4"> 4 ★</label>
-              <label><input type="radio" name="estrellas" value="5" checked> 5 ★</label>
+              <label><input type="radio" name="estrellas" value="5"> 5 ★</label>
             </div>
           </fieldset>
           <div class="field">
             <label for="resena-texto">Comentario</label>
-            <textarea id="resena-texto" name="texto" rows="4" maxlength="800" required placeholder="Cuéntanos cómo te fue con el servicio"></textarea>
+            <textarea id="resena-texto" name="texto" rows="4" minlength="3" maxlength="800" required placeholder="Cuéntanos cómo te fue con el servicio"></textarea>
           </div>
           <div class="visually-hidden" aria-hidden="true">
             <label>No llenar <input name="sitio" tabindex="-1" autocomplete="off"></label>
@@ -335,6 +335,6 @@
   </footer>
 
   <!-- WhatsApp fijo por defecto: Cuernavaca. Ver REGLAS.md, sección 1. -->
-  <a class="wa-float" href="https://wa.me/527773638388?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20servicio%20de%20control%20de%20plagas." target="_blank" rel="noopener" aria-label="Enviar WhatsApp a COPLA Cuernavaca">WhatsApp</a>
+  <a class="wa-float" href="https://wa.me/527773638388?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20servicio%20de%20control%20de%20plagas." target="_blank" rel="noopener" aria-label="Enviar WhatsApp a COPLA Cuernavaca">WhatsApp Cuernavaca</a>
 </body>
 </html>

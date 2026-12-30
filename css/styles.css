@@ -4,7 +4,7 @@
   --verde-900: #0b2e25;
   --verde-700: #14532d;
   --verde-500: #1f7a4d;
-  --terracota-600: #b85c38;
+  --terracota-600: #9c4a2d;
   --terracota-500: #c96f4a;
   --carbon: #171a18;
   --texto: #222823;
@@ -19,6 +19,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+section[id], article[id] { scroll-margin-top: 92px; }
 body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -57,8 +58,8 @@ a { color: var(--verde-700); }
   cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
 }
 .btn:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
-.btn-primary { background: var(--terracota-500); color: var(--blanco); }
-.btn-primary:hover { background: var(--terracota-600); }
+.btn-primary { background: var(--terracota-600); color: var(--blanco); }
+.btn-primary:hover { background: #843d24; }
 .btn-green { background: var(--verde-500); color: var(--blanco); }
 .btn-outline { background: transparent; border-color: var(--verde-700); color: var(--verde-700); }
 .btn-ghost { background: transparent; border-color: rgba(255,255,255,.75); color: var(--blanco); }
@@ -85,13 +86,13 @@ a { color: var(--verde-700); }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; max-width: 14ch; margin: .5rem 0 1rem; }
 .hero p { color: #dcebe2; max-width: 62ch; font-size: 1.12rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.6rem; }
-.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .card { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.4rem; box-shadow: 0 4px 16px rgba(11,46,37,.06); }
 .card h3 { margin-top: 0; color: var(--verde-900); }
 
 /* Pie compartido: privacidad y panel siempre accesibles. */
 .site-footer { background: var(--carbon); color: #cfd8d1; padding: 3rem 0 2rem; }
-.footer-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.footer-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .site-footer h2, .site-footer h3 { color: var(--blanco); }
 .site-footer a { color: var(--blanco); }
 .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
@@ -125,7 +126,7 @@ a { color: var(--verde-700); }
 
 /* Formularios y cotizador */
 .quote-form { display: grid; gap: 1.25rem; }
-.form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .field { display: grid; gap: .4rem; }
 .field label, .field legend { font-weight: 800; color: var(--verde-900); }
 .field input, .field select, .field textarea {
@@ -162,7 +163,7 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
   border-radius: 999px; padding: .45rem .55rem .45rem .85rem; font-weight: 700;
 }
 .tag button {
-  width: 26px; height: 26px; border: 0; border-radius: 50%;
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
   background: var(--terracota-500); color: var(--blanco); cursor: pointer; font-weight: 900;
 }
 #mapa-vista { width: 100%; min-height: 300px; border: 0; border-radius: var(--radio); margin-top: 1rem; }
@@ -206,7 +207,7 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
 .review-card{scroll-snap-align:start;background:var(--crema);border:1px solid var(--borde);border-radius:var(--radio);padding:1.25rem;display:grid;align-content:start;gap:.55rem}
 .review-card p{margin:0}
 .review-source{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--terracota-600)}
-.review-stars{color:#b7791f;font-size:1.15rem;letter-spacing:.08em}
+.review-stars{color:#8a5a12;font-size:1.15rem;letter-spacing:.08em}
 .reviews-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2rem}
 .review-form{display:grid;gap:1rem;background:var(--crema);border:1px solid var(--borde);border-radius:var(--radio);padding:1.5rem}
 .review-form h3{margin:0;color:var(--verde-900)}
@@ -258,3 +259,5 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
 .login-reset { border: 0; background: none; color: var(--terracota-600); font: inherit; font-weight: 700; cursor: pointer; }
 .panel-back { margin-bottom: 0; }
 #login-status { color: #9b2c2c; font-weight: 700; }
+
+@media (max-width: 760px) { body { padding-bottom: 5.5rem; } .wa-float { right: .75rem; bottom: .75rem; } }

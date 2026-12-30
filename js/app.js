@@ -9,10 +9,19 @@
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('menu');
   if (toggle && nav) {
+    const cerrar = () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+    };
     toggle.addEventListener('click', () => {
       const abierto = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(abierto));
       toggle.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    });
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', cerrar));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { cerrar(); toggle.focus(); }
     });
   }
 

@@ -188,7 +188,13 @@
     } else {
       control = document.createElement('input');
       control.type = tipo;
-      if (tipo === 'number') { control.min = '0'; control.step = 'any'; }
+      if (tipo === 'number') {
+        const enteros = ['cuartos','banos','camas','personas','capacidad','andenes','arboles','niveles','piso'];
+        control.min = ['cuartos','banos','niveles','piso'].includes(nombre) ? '1' : '0';
+        control.max = nombre === 'metros' || nombre === 'cocinaMetros' ? '100000' : '999';
+        control.step = enteros.includes(nombre) ? '1' : 'any';
+        control.inputMode = enteros.includes(nombre) ? 'numeric' : 'decimal';
+      }
     }
     control.id = `campo-${nombre}`;
     control.name = nombre;
@@ -204,7 +210,12 @@
   }
 
   function pintarCampos() {
+    const previos = {};
+    camposInmueble.querySelectorAll('[name]').forEach((c) => { previos[c.name] = c.value; });
     camposInmueble.replaceChildren(...CAMPOS[form.tipoInmueble.value].map(crearCampo));
+    camposInmueble.querySelectorAll('[name]').forEach((c) => {
+      if (previos[c.name] !== undefined && previos[c.name] !== '') c.value = previos[c.name];
+    });
   }
   form.tipoInmueble.addEventListener('change', pintarCampos);
   pintarCampos();
@@ -239,11 +250,11 @@
     const otraPlaga = String(datos.get('otraPlaga') || '').trim();
     const listaPlagas = [...plagas];
 
-    if (!direccion || !listaPlagas.length) {
-      textoResultado.textContent = !direccion ? 'Escribe una dirección o referencia para continuar.' : 'Agrega al menos una plaga.';
+    if (!direccion || !listaPlagas.length || (listaPlagas.includes('otra') && !otraPlaga)) {
+      textoResultado.textContent = !direccion ? 'Escribe una dirección o referencia para continuar.' : !listaPlagas.length ? 'Agrega al menos una plaga.' : 'Escribe cuál es la otra plaga.';
       enlaceWhatsApp.hidden = true;
       resultado.hidden = false;
-      const objetivo = !direccion ? document.getElementById('direccion') : plagaSelect;
+      const objetivo = !direccion ? document.getElementById('direccion') : !listaPlagas.length ? plagaSelect : document.getElementById('otra-plaga');
       objetivo.focus({ preventScroll: true });
       objetivo.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;

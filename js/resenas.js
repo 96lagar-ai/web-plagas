@@ -16,6 +16,7 @@ const google = window.COPLA_GOOGLE_REVIEWS || { average: 0, count: 0 };
 let db;
 
 function mensaje(texto) {
+  document.querySelector('.reviews-controls').hidden = true;
   lista.replaceChildren();
   const p = document.createElement('p');
   p.className = 'help';
@@ -79,6 +80,7 @@ async function cargar() {
     ]);
 
     lista.replaceChildren();
+    document.querySelector('.reviews-controls').hidden = recientes.size < 2;
     if (recientes.empty) mensaje('Sé la primera persona en compartir tu experiencia en la página.');
     recientes.forEach((doc) => lista.appendChild(tarjeta(doc.data())));
 
@@ -90,7 +92,7 @@ async function cargar() {
       : 0;
     promedio.textContent = totalOpiniones ? `★ ${combinado.toFixed(1)}` : '★ —';
     total.textContent = totalOpiniones
-      ? `${totalOpiniones} opiniones combinadas de Google y la página`
+      ? `${totalOpiniones} opiniones combinadas · Google: ${google.count} · Página: ${propias}`
       : 'Aún no hay opiniones';
   } catch (error) {
     console.error('Error al cargar reseñas:', error);
@@ -130,7 +132,6 @@ form.addEventListener('submit', async (event) => {
     });
     localStorage.setItem('copla-ultima-resena', String(Date.now()));
     form.reset();
-    form.querySelector('input[name="estrellas"][value="5"]').checked = true;
     estado.textContent = 'Gracias. Tu reseña ya quedó publicada.';
     await cargar();
   } catch (error) {
