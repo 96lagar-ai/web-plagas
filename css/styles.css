@@ -270,3 +270,22 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
 .invoice-window{padding:1.5rem 0}
 form.show-invalid :invalid{border-color:#b42318!important;outline:3px solid rgba(180,35,24,.18)}
 @media(max-width:640px){.invoice-dialog{width:100vw;height:94vh;border-radius:18px 18px 0 0}}
+
+.brand-logo{width:168px;height:54px;object-fit:contain;object-position:left center}
+@media(max-width:760px){.brand-logo{width:138px;height:46px}}
+/* Facturación modal: solo formulario, sin barras visibles */
+.invoice-dialog{height:min(94vh,860px);overflow:hidden}
+.invoice-dialog iframe{overflow:hidden}
+.invoice-window{padding:.8rem 0}
+.invoice-window .container{width:min(860px,94%)}
+.invoice-window h1{font-size:1.55rem;margin:.2rem 0}
+.invoice-window .lead{margin:.2rem 0 .7rem}
+.invoice-window .review-form{padding:1rem;gap:.7rem}
+.invoice-window .form-grid{gap:.65rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.invoice-window .field input,.invoice-window .field select,.invoice-window .field textarea{min-height:42px;padding:.55rem .7rem}
+.invoice-window .panel-wide{grid-column:1/-1}
+html:has(.invoice-window){scrollbar-width:none}
+html:has(.invoice-window)::-webkit-scrollbar{display:none}
+body:has(.invoice-window){overflow-y:auto;scrollbar-width:none}
+body:has(.invoice-window)::-webkit-scrollbar{display:none}
+@media(max-width:640px){.invoice-window .form-grid{grid-template-columns:1fr}.invoice-dialog{height:96vh}}
