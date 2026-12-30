@@ -406,3 +406,8 @@ body.panel-body:has(#panel-app:not([hidden])) .panel-page .container{
   .brand-logo{width:175px;height:68px}
   .site-nav{top:80px;background:rgba(6,37,30,.98)}
 }
+
+
+/* Logo pegado a la izquierda para separarlo del ciempiés del fondo. */
+.site-header .nav-wrap{width:min(1280px,96%)}
+.site-header .brand{margin-left:-.25rem}
