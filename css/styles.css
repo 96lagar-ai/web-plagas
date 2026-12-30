@@ -289,3 +289,7 @@ html:has(.invoice-window)::-webkit-scrollbar{display:none}
 body:has(.invoice-window){overflow-y:auto;scrollbar-width:none}
 body:has(.invoice-window)::-webkit-scrollbar{display:none}
 @media(max-width:640px){.invoice-window .form-grid{grid-template-columns:1fr}.invoice-dialog{height:96vh}}
+
+.home-banner{background:#eef3ee;line-height:0}
+.home-banner img{width:100%;height:auto;max-height:460px;object-fit:cover;object-position:center}
+@media(max-width:760px){.home-banner img{max-height:none;object-fit:contain}}
