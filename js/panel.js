@@ -22,7 +22,18 @@ function text(value) { return String(value ?? '').trim(); }
 function dateValue(value) {
   if (!value) return null;
   if (typeof value.toDate === 'function') return value.toDate();
-  const d = new Date(value); return Number.isNaN(d.getTime()) ? null : d;
+  // Las fechas de inputs se guardan como YYYY-MM-DD. Interpretarlas al mediodía
+  // local evita que UTC las muestre un día antes en México.
+  const plainDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+  const d = plainDate
+    ? new Date(Number(plainDate[1]), Number(plainDate[2]) - 1, Number(plainDate[3]), 12)
+    : new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+function todayInputValue() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 function fmtDate(value) {
   const d = dateValue(value); return d ? d.toLocaleDateString('es-MX') : 'Sin fecha';
@@ -117,7 +128,7 @@ async function selectClient(client) {
   clientFields.forEach((f) => { $(`client-${f}`).value = client[f] || (f === 'requiereFactura' ? 'no' : ''); });
   $('client-form-title').textContent = `Editar cliente: ${client.nombre || ''}`;
   $('client-delete').hidden = false; $('services-section').hidden = false;
-  $('service-fecha').value = new Date().toISOString().slice(0,10);
+  $('service-fecha').value = todayInputValue();
   await loadServices();
   $('client-form-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -316,7 +327,7 @@ async function init() {
       const ref = await addDoc(collection(db, 'clientes', selectedClient.id, 'servicios'), data);
       if (data.proximaVisita) await updateDoc(doc(db, 'clientes', selectedClient.id), { proximaVisita: data.proximaVisita, actualizadoPor: data.creadoPor, actualizadoEn: serverTimestamp() });
       await audit('crear', 'servicio', ref.id, `${selectedClient.nombre || ''} ${data.fecha}`);
-      event.target.reset(); $('service-fecha').value = new Date().toISOString().slice(0,10);
+      event.target.reset(); $('service-fecha').value = todayInputValue();
       status('Servicio registrado.'); await loadServices(); await loadAll();
     } catch { status('No se pudo guardar el servicio.'); }
   });
