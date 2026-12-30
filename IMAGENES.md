@@ -71,3 +71,8 @@ Luis decidió retirar de Inicio la imagen generada del técnico (`portada-tecnic
 ## Menú con logo metálico y ciempiés
 
 Luis aprobó integrar su diseño `barra.png`. El logo metálico plateado con mira naranja se extrajo directamente de esa imagen como `logo-menu-copla-metalico.webp` (867×336, fondo transparente) y ya no funciona como enlace a Inicio. El ciempiés se adaptó como fondo largo `fondo-menu-ciempies.webp` (1920×160) y versión móvil `fondo-menu-ciempies-movil.webp` (1200×180). Los textos Inicio, Servicios, Plagas y Contacto permanecen como enlaces reales en HTML, no dentro de la imagen.
+
+
+## Banner de Inicio retirado
+
+Luis decidió quitar el banner COPLA de Inicio. Se eliminaron la sección `home-banner` y sus estilos; los archivos `banner-inicio-copla.webp` y `banner-inicio-copla-960.webp` se conservan en carpeta/respaldo por si se necesitan después.
