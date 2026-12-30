@@ -39,3 +39,15 @@ Romo puede buscar/seleccionar/descargar candidatas con licencia adecuada, genera
 - `imagenes/portada-tecnico.webp`: imagen de apoyo generada por Romo, 1600×1000, optimizada. No representa a Luis, Gonzalo ni a un cliente real; reemplazarla o complementarla con fotos reales.
 - Plagas: fotografías temporales de Wikimedia Commons enlazadas desde `plagas.html`, con autores y enlaces a la ficha/licencia en “Créditos de imágenes” al final de esa página.
 - Luis agregará después sus fotos reales; entonces se decidirá dónde ubicarlas o si conviene una pequeña galería.
+
+
+## Estado 2026-12-30: serie de Servicios aprobada
+
+Luis aprobó la segunda versión de las imágenes de Servicios y se integró en `servicios.html`:
+
+- `imagenes/servicio-hogar.webp`: aplicación interior de pie con aspersor manual de acero inoxidable, en “Hogares y Airbnb”.
+- `imagenes/servicio-negocio.webp`: inspección de pie con linterna, tableta y trampa de monitoreo, en “Negocios y oficinas”.
+- `imagenes/servicio-jardin.webp`: aplicación perimetral caminando con aspersora motorizada de mochila, en “Restaurantes, almacenes y áreas verdes”.
+- `imagenes/equipo-proteccion.webp`: ajuste de mascarilla y gafas antes del servicio, en “Opciones con cuidado”.
+
+Las cuatro miden 1200×800 px, están optimizadas en WebP por debajo de 160 KB y muestran el uniforme de referencia —playera polo gris claro de manga larga, pantalón cargo oscuro, guantes y botas negras, mascarilla y gafas— con el logotipo COPLA en el pecho izquierdo. Luis pidió poses y técnicas naturales y distintas por área; no repetir al técnico arrodillado en todas las imágenes. Son imágenes de apoyo generadas y no identifican a un cliente real. Los archivos binarios se entregan a Luis en ZIP para guardarlos en su carpeta local `imagenes/`, porque la ruta de GitHub usada no sube binarios.

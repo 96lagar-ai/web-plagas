@@ -315,3 +315,8 @@ body:has(.invoice-window)::-webkit-scrollbar{display:none}
 .footer-coverage strong{color:var(--blanco)}
 .footer-coverage a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
 .footer-coverage a:hover,.footer-coverage a:focus-visible{border-bottom-color:var(--blanco)}
+
+/* Imágenes aprobadas de Servicios: proporción constante sin deformar y recorte seguro en tarjetas. */
+.service-image{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center;border-radius:calc(var(--radio) - 4px);margin-bottom:1rem;background:#e7eee9}
+.service-image--equipo{object-position:center 32%}
+@media(max-width:560px){.service-image{aspect-ratio:4/3}}
