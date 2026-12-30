@@ -19,21 +19,25 @@
       <form id="invoice-form" class="review-form">
         <div class="form-grid">
           <div class="field"><label for="inv-nombre">Nombre de contacto *</label><input id="inv-nombre" maxlength="120" required></div>
-          <div class="field"><label for="inv-telefono">Teléfono *</label><input id="inv-telefono" maxlength="30" inputmode="tel" required></div>
+          <div class="field"><label for="inv-telefono">Teléfono *</label><input id="inv-telefono" maxlength="30" minlength="7" inputmode="tel" autocomplete="tel" required></div>
           <div class="field"><label for="inv-zona">Zona del servicio</label><input id="inv-zona" maxlength="100"></div>
           <div class="field"><label for="inv-direccion">Dirección del servicio</label><input id="inv-direccion" maxlength="300"></div>
-          <div class="field"><label for="inv-rfc">RFC *</label><input id="inv-rfc" maxlength="13" required></div>
-          <div class="field"><label for="inv-razonSocial">Nombre o razón social *</label><input id="inv-razonSocial" maxlength="160" required></div>
-          <div class="field"><label for="inv-regimenFiscal">Régimen fiscal *</label><input id="inv-regimenFiscal" maxlength="120" required></div>
-          <div class="field"><label for="inv-codigoPostal">Código postal fiscal *</label><input id="inv-codigoPostal" maxlength="5" inputmode="numeric" required></div>
-          <div class="field"><label for="inv-usoCfdi">Uso CFDI *</label><input id="inv-usoCfdi" maxlength="80" required></div>
+          <div class="field"><label for="inv-rfc">RFC *</label><input id="inv-rfc" maxlength="13" minlength="12" pattern="[A-Za-zÑñ&]{3,4}[0-9]{6}[A-Za-z0-9]{3}" title="RFC de 12 o 13 caracteres" required></div>
+          <div class="field"><label for="inv-razonSocial">Nombre o razón social *</label><input id="inv-razonSocial" maxlength="160" minlength="2" required></div>
+          <div class="field"><label for="inv-regimenFiscal">Régimen fiscal *</label><input id="inv-regimenFiscal" maxlength="120" minlength="2" required></div>
+          <div class="field"><label for="inv-codigoPostal">Código postal fiscal *</label><input id="inv-codigoPostal" maxlength="5" minlength="5" pattern="[0-9]{5}" inputmode="numeric" title="Código postal de 5 dígitos" required></div>
+          <div class="field"><label for="inv-usoCfdi">Uso CFDI *</label><input id="inv-usoCfdi" maxlength="80" minlength="2" required></div>
           <div class="field"><label for="inv-correoFacturacion">Correo para enviar la factura *</label><input id="inv-correoFacturacion" type="email" maxlength="160" required></div>
           <div class="field panel-wide"><label for="inv-notas">Notas del servicio</label><textarea id="inv-notas" maxlength="1000" rows="3" placeholder="Fecha del servicio, monto o cualquier dato que ayude a identificarlo"></textarea></div>
         </div>
-        <label class="consent-row"><input id="inv-consent" type="checkbox" required> Acepto que COPLA use estos datos para atender mi solicitud de facturación, conforme al <a href="privacidad.html">aviso de privacidad</a>.</label>
+        <label class="consent-row"><input id="inv-consent" type="checkbox" required> Acepto que COPLA use estos datos para atender mi solicitud de facturación, conforme al <a href="privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</label>
         <input id="inv-website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-primary" type="submit">Enviar datos de facturación</button>
         <p id="invoice-status" role="status" aria-live="polite"></p>
+        <p class="help">Si el formulario falla, envía tus datos por WhatsApp al área que te atendió:
+          <a href="https://wa.me/527773638388" target="_blank" rel="noopener">Cuernavaca</a> ·
+          <a href="https://wa.me/525530813204" target="_blank" rel="noopener">Cuautla</a>.
+        </p>
       </form>
     </div>
   </main>

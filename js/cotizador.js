@@ -107,7 +107,13 @@
   };
 
   let ubicacion = null;
+  let resultadoVigente = false;
   const plagas = new Set();
+  // Plagas puede preseleccionar desde su catálogo con claves estables.
+  new URLSearchParams(location.search).get('plagas')?.split(',').forEach((valor) => {
+    const clave = valor.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (NOMBRES_PLAGAS[clave]) plagas.add(clave);
+  });
   const dinero = (v) => v.toLocaleString('es-MX');
   const redondearArriba10 = (v) => Math.ceil(v / 10) * 10;
 
@@ -122,6 +128,17 @@
     return AREAS.map(a => ({ ...a, distancia: distanciaKm(ubicacion, a) })).sort((a, b) => a.distancia - b.distancia)[0];
   }
 
+  function invalidarResultado() {
+    if (!resultadoVigente) return;
+    resultadoVigente = false;
+    textoResultado.textContent = 'Cambiaste datos de la cotización. Pulsa Cotizar otra vez para actualizar el precio y el mensaje.';
+    enlaceWhatsApp.hidden = true;
+    enlaceWhatsApp.removeAttribute('href');
+    resultado.hidden = false;
+  }
+  form.addEventListener('input', invalidarResultado);
+  form.addEventListener('change', invalidarResultado);
+
   function pintarPlagas() {
     plagasSeleccionadas.replaceChildren();
     plagasOcultas.replaceChildren();
@@ -133,7 +150,7 @@
       quitar.type = 'button';
       quitar.textContent = '×';
       quitar.setAttribute('aria-label', `Quitar ${NOMBRES_PLAGAS[valor]}`);
-      quitar.addEventListener('click', () => { plagas.delete(valor); pintarPlagas(); });
+      quitar.addEventListener('click', () => { plagas.delete(valor); pintarPlagas(); invalidarResultado(); });
       tag.append(quitar);
       plagasSeleccionadas.append(tag);
 
@@ -192,7 +209,7 @@
   form.tipoInmueble.addEventListener('change', pintarCampos);
   pintarCampos();
 
-  window.setQuoteLocation = (pos) => { ubicacion = pos; };
+  window.setQuoteLocation = (pos) => { ubicacion = pos; invalidarResultado(); };
   botonUbicacion.addEventListener('click', () => {
     if (window.google?.maps) return; // mapa.js maneja el botón cuando Google Maps cargó.
     if (!navigator.geolocation) {
@@ -226,6 +243,9 @@
       textoResultado.textContent = !direccion ? 'Escribe una dirección o referencia para continuar.' : 'Agrega al menos una plaga.';
       enlaceWhatsApp.hidden = true;
       resultado.hidden = false;
+      const objetivo = !direccion ? document.getElementById('direccion') : plagaSelect;
+      objetivo.focus({ preventScroll: true });
+      objetivo.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
@@ -266,11 +286,11 @@
     textoResultado.textContent = estimacionTexto;
     // Estadística agregada sin datos personales ni ubicación exacta.
     window.dispatchEvent(new CustomEvent('copla:cotizacion', { detail: {
-      area: areaMasCercana()?.nombre || 'Sin ubicación', tipoInmueble: tipo,
+      area: areaMasCercana()?.nombre || String(datos.get('areaManual') || 'Sin ubicación'), tipoInmueble: tipo,
       plagas: listaPlagas, nivel, revisionManual, rangoMin, rangoMax
     } }));
     resultado.hidden = false;
-    const area = areaMasCercana();
+    const area = areaMasCercana() || AREAS.find(a => a.nombre === String(datos.get('areaManual') || ''));
     const saludo = nombre ? `Hola, soy ${nombre} y` : 'Hola,';
     const ubicacionTexto = ubicacion ? `\nUbicación: https://www.google.com/maps?q=${ubicacion.lat},${ubicacion.lng}` : '';
     const mensaje = `${saludo} me interesa cotizar ${tipoTexto.toLowerCase()}. ${detalles}. ` +
@@ -284,10 +304,11 @@
       enlaceWhatsApp.hidden = false;
     } else {
       enlaceWhatsApp.removeAttribute('href');
-      enlaceWhatsApp.textContent = 'Marca tu ubicación para enviar por WhatsApp';
+      enlaceWhatsApp.textContent = 'Elige Cuernavaca o Cuautla en “Área si no marcas pin” y vuelve a cotizar';
       enlaceWhatsApp.setAttribute('aria-disabled', 'true');
       enlaceWhatsApp.hidden = false;
     }
+    resultadoVigente = true;
     resultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 })();

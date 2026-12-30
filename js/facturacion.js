@@ -13,11 +13,21 @@ form.addEventListener('submit', async (event) => {
   if (!config?.apiKey) { status.textContent = 'El formulario aún no está conectado. Contáctanos por WhatsApp.'; return; }
   const data = { requiereFactura: 'si', proximaVisita: '', estado: 'pendiente', fecha: serverTimestamp() };
   fields.forEach((f) => { data[f] = document.getElementById(`inv-${f}`).value.trim(); });
+  data.rfc = data.rfc.toUpperCase();
+  data.telefono = data.telefono.replace(/[^0-9+]/g, '');
+  const errores = [];
+  if (data.telefono.replace(/\D/g, '').length < 7) errores.push('teléfono');
+  if (!/^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$/.test(data.rfc)) errores.push('RFC');
+  if (!/^[0-9]{5}$/.test(data.codigoPostal)) errores.push('código postal');
+  if (data.razonSocial.length < 2) errores.push('nombre o razón social');
+  if (data.regimenFiscal.length < 2) errores.push('régimen fiscal');
+  if (data.usoCfdi.length < 2) errores.push('uso CFDI');
+  if (errores.length) { status.textContent = `Revisa: ${errores.join(', ')}.`; return; }
   status.textContent = 'Enviando…';
   try {
     const db = getFirestore(initializeApp(config));
-    await addDoc(collection(db, 'solicitudes_facturacion'), data);
+    const ref = await addDoc(collection(db, 'solicitudes_facturacion'), data);
     localStorage.setItem('copla-facturacion-ultimo', String(Date.now()));
-    form.reset(); status.textContent = 'Datos recibidos. Revisaremos tu solicitud de facturación.';
+    form.reset(); status.textContent = `Datos recibidos. Tu referencia es ${ref.id.slice(-6).toUpperCase()}. Revisaremos tu solicitud de facturación.`;
   } catch { status.textContent = 'No se pudieron enviar los datos. Inténtalo de nuevo o contáctanos por WhatsApp.'; }
 });

@@ -63,7 +63,7 @@
       </div>
     </section>
 
-    <!-- TODO-LUIS: aquí construiremos el cotizador con mapa en la siguiente etapa. -->
+    <!-- Cotizador con mapa; reglas en REGLAS.md. -->
     <section class="section section-white" id="cotizador">
       <div class="container reveal">
         <span class="eyebrow">Cotización</span>
@@ -81,7 +81,13 @@
       <label for="direccion">Dirección, colonia o referencia</label>
       <div id="buscador-google"></div>
       <input id="direccion" name="direccion" type="text" required placeholder="Aquí aparecerá la dirección del pin; puedes corregirla">
-      <p class="help">Busca arriba o mueve el pin. La dirección marcada aparecerá en el segundo recuadro.</p>
+      <p class="help">Busca arriba o mueve el pin. La dirección marcada aparecerá en el segundo recuadro. Si no marcas pin, elige tu área para enviar por WhatsApp.</p>
+      <label for="area-manual">Área si no marcas pin</label>
+      <select id="area-manual" name="areaManual">
+        <option value="">Automática con pin</option>
+        <option value="Cuernavaca">Cuernavaca y alrededores</option>
+        <option value="Cuautla">Cuautla y alrededores</option>
+      </select>
     </div>
   </div>
 

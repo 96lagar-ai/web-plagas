@@ -1,10 +1,11 @@
 // Catálogo de Plagas: filtros, ficha y selección múltiple para el cotizador.
 const selected=new Set();
+const KEY={Cucarachas:'cucarachas',Chinches:'chinches',Alacranes:'alacranes',Hormigas:'hormigas','Arañas':'aranas',Mosquitos:'mosquitos',Moscas:'moscas',Termitas:'termitas',Roedores:'roedores',Pulgas:'pulgas'};
 const cards=[...document.querySelectorAll('.pest-card')];
 function updateSelection(){
  document.querySelector('#sel-count').textContent=selected.size;
  document.querySelector('#sel-list').textContent=selected.size?`(${[...selected].join(', ')})`:'';
- const q=selected.size?`?plagas=${encodeURIComponent([...selected].join(','))}`:'';
+ const q=selected.size?`?plagas=${encodeURIComponent([...selected].map(n=>KEY[n]||n).join(','))}`:'';
  document.querySelector('#cotizar-seleccion').href=`index.html${q}#cotizador`;
 }
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -26,7 +27,7 @@ cards.forEach(card=>{
   document.querySelector('#ficha-refugio').textContent=card.dataset.refugio;
   document.querySelector('#ficha-senales').textContent=card.dataset.senales;
   document.querySelector('#ficha-temporada').textContent=card.dataset.temporada;
-  document.querySelector('#ficha-cotizar').href=`index.html?plagas=${encodeURIComponent(card.dataset.name)}#cotizador`;
+  document.querySelector('#ficha-cotizar').href=`index.html?plagas=${encodeURIComponent(KEY[card.dataset.name]||card.dataset.name)}#cotizador`;
   f.scrollIntoView({behavior:'smooth',block:'nearest'});
  });
 });
