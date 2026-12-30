@@ -51,3 +51,8 @@ Luis aprobó la segunda versión de las imágenes de Servicios y se integró en 
 - `imagenes/equipo-proteccion.webp`: ajuste de mascarilla y gafas antes del servicio, en “Opciones con cuidado”.
 
 Las cuatro miden 1200×800 px, están optimizadas en WebP por debajo de 160 KB y muestran el uniforme de referencia —playera polo gris claro de manga larga, pantalón cargo oscuro, guantes y botas negras, mascarilla y gafas— con el logotipo COPLA en el pecho izquierdo. Luis pidió poses y técnicas naturales y distintas por área; no repetir al técnico arrodillado en todas las imágenes. Son imágenes de apoyo generadas y no identifican a un cliente real. Los archivos binarios se entregan a Luis en ZIP para guardarlos en su carpeta local `imagenes/`, porque la ruta de GitHub usada no sube binarios.
+
+
+## Imagen para compartir aprobada
+
+Luis compartió la versión corregida de la imagen social con el logotipo blanco de contorno negro, “En todo Morelos”, “Cotiza ahora mismo” y los números de Cuernavaca y Cuautla. Se recortó de 1344×756 a 1200×630 px y se optimizó a aproximadamente 154 KB como `imagenes/compartir-redes.jpg`. Quedó integrada como `og:image` y `twitter:image` en Inicio, Servicios, Plagas, Contacto y Privacidad. Cuando se confirme el dominio principal, cambiar esas rutas relativas por URL absolutas y agregar `og:url`/canonical.
