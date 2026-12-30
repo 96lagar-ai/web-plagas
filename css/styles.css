@@ -413,11 +413,13 @@ body.panel-body:has(#panel-app:not([hidden])) .panel-page .container{
 .site-header .brand{margin-left:-.25rem}
 
 /* Inicio, sección 2: fondo negro aportado por Luis, con velo para legibilidad. */
-.hero-inicio{background-image:linear-gradient(90deg,rgba(10,14,13,.88) 0%,rgba(10,14,13,.72) 48%,rgba(10,14,13,.18) 100%),url("../imagenes/fondo-inicio-negro.webp");background-size:cover;background-position:center right;padding:4.5rem 0}
+.hero-inicio{background-image:linear-gradient(90deg,rgba(8,38,29,.62) 0%,rgba(8,38,29,.42) 48%,rgba(8,38,29,.08) 100%),url("../imagenes/fondo-inicio-negro.webp");background-size:cover;background-position:center right;padding:4.5rem 0}
 .hero-inicio .hero-copy{max-width:760px}
 .hero-inicio h1{max-width:15ch}
-.hero-inicio .hero-slogan{font-size:clamp(1.15rem,2vw,1.4rem);color:#fff;margin:0 0 .8rem}
-.hero-inicio .hero-summary{max-width:58ch;margin:0}
+.hero-inicio .hero-slogan{font-size:clamp(1.15rem,2vw,1.4rem);color:#e08a5f;margin:0 0 .8rem}
+.hero-inicio .hero-summary{max-width:58ch;margin:0;color:#e8f2ec}
+.hero-inicio .btn-primary{background:#c96f4a}
+.hero-inicio .btn-ghost{border-color:rgba(255,255,255,.82)}
 .hero-service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;max-width:620px;list-style:none;padding:0;margin:1.4rem 0 0}
-.hero-service-list li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-left:4px solid var(--terracota-500);border-radius:12px;padding:.75rem .9rem;font-weight:800;color:#fff;backdrop-filter:blur(3px)}
-@media (max-width:760px){.hero-inicio{background-image:linear-gradient(180deg,rgba(10,14,13,.58) 0%,rgba(10,14,13,.88) 58%,rgba(10,14,13,.96) 100%),url("../imagenes/fondo-inicio-negro-movil.webp");background-position:center top;padding:3.2rem 0}.hero-inicio h1{font-size:clamp(2rem,11vw,3rem)}.hero-service-list{grid-template-columns:1fr}.hero-inicio .hero-actions .btn{flex:1 1 100%;justify-content:center}}
+.hero-service-list li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-left:4px solid #e08a5f;border-radius:12px;padding:.75rem .9rem;font-weight:800;color:#fff;backdrop-filter:blur(3px)}
+@media (max-width:760px){.hero-inicio{background-image:linear-gradient(180deg,rgba(8,38,29,.28) 0%,rgba(8,38,29,.58) 58%,rgba(8,38,29,.78) 100%),url("../imagenes/fondo-inicio-negro-movil.webp");background-position:center top;padding:3.2rem 0}.hero-inicio h1{font-size:clamp(2rem,11vw,3rem)}.hero-service-list{grid-template-columns:1fr}.hero-inicio .hero-actions .btn{flex:1 1 100%;justify-content:center}}

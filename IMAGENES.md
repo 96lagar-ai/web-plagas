@@ -86,3 +86,5 @@ Luis pidió mover el logo del menú a la izquierda para que no se encime con el 
 - `imagenes/fondo-inicio-negro.webp`: 1600×900, fondo de computadora para la sección 2 de Inicio.
 - `imagenes/fondo-inicio-negro-movil.webp`: 900×1300, recorte vertical para teléfono con el motivo arriba y zona oscura para el texto.
 - Ambos se usan con velo oscuro en CSS para mantener legible el título, eslogan, resumen, tipos de servicio y botones.
+
+- Ajuste de color elegido por Luis: opción A, verde petróleo COPLA (#0F3D2E a #1B5E43), con velo reducido y acentos terracota claro #E08A5F; sustituye la versión negra anterior conservando los mismos nombres de archivo.
