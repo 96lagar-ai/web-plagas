@@ -226,7 +226,7 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
 .hero-media { margin: 0; }
 .hero-media img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
 .hero-media figcaption { color: #dcebe2; font-size: .9rem; margin-top: .5rem; }
-.pest-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radio) - 4px); margin-bottom: 1rem; background: #e7eee9; }
+.pest-image { display: block; width: 100%; height: 230px; object-fit: contain; object-position: center; border-radius: calc(var(--radio) - 4px); margin-bottom: 1rem; background: #e7eee9; }
 .image-credits { margin-top: 2rem; }
 .image-credits summary { cursor: pointer; font-weight: 700; }
 
@@ -293,3 +293,15 @@ body:has(.invoice-window)::-webkit-scrollbar{display:none}
 .home-banner{background:#eef3ee;line-height:0}
 .home-banner img{width:100%;height:auto;max-height:460px;object-fit:cover;object-position:center}
 @media(max-width:760px){.home-banner img{max-height:none;object-fit:contain}}
+
+.pest-card{cursor:pointer;display:flex;flex-direction:column}
+.pest-card:focus-visible{outline:3px solid var(--terracota-500);outline-offset:3px}
+.pest-family{display:inline-block;background:#eef7f1;color:var(--verde-700);border-radius:999px;padding:.2rem .6rem;font-size:.82rem;font-weight:800;margin-bottom:.5rem}
+.pest-info{border-top:1px solid var(--borde);margin-top:.8rem;padding-top:.8rem;text-align:left}
+.pest-info dl{display:grid;gap:.55rem;margin:0}
+.pest-info dt{font-weight:900;color:var(--verde-900)}
+.pest-info dd{margin:0}
+.pest-add{align-self:center;margin-top:auto;width:58px;height:58px;border:0;border-radius:50%;background:#1f7a4d;color:#fff;font-size:2rem;line-height:1;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(20,83,45,.28)}
+.pest-add[aria-pressed="true"]{background:var(--terracota-600)}
+.pest-add-label{text-align:center;font-weight:800;color:var(--verde-700);margin:.45rem 0 0}
+.season-guide{margin-top:2.5rem}
