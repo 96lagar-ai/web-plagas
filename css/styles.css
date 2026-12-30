@@ -220,9 +220,15 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
 :focus-visible { outline: 3px solid var(--terracota-500); outline-offset: 3px; }
 
 /* Imágenes de portada y plagas. */
-.hero-media { margin: 2rem 0 0; }
-.hero-media img { display: block; width: 100%; height: auto; border-radius: var(--radio); }
+.hero-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero-media { margin: 0; }
+.hero-media img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
 .hero-media figcaption { color: #dcebe2; font-size: .9rem; margin-top: .5rem; }
 .pest-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radio) - 4px); margin-bottom: 1rem; background: #e7eee9; }
 .image-credits { margin-top: 2rem; }
 .image-credits summary { cursor: pointer; font-weight: 700; }
+
+@media (max-width: 860px) {
+  .hero-layout { grid-template-columns: 1fr; }
+  .hero-media img { aspect-ratio: 16 / 10; }
+}
