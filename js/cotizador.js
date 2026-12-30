@@ -244,6 +244,7 @@
 
     const revisionManual = ['restaurante', 'almacen', 'area-verde', 'otro'].includes(tipo) || listaPlagas.includes('termitas');
     let estimacionTexto;
+    let rangoMin = 0, rangoMax = 0;
     if (revisionManual) {
       estimacionTexto = 'Este caso requiere revisión manual para darte un precio responsable.';
     } else {
@@ -258,10 +259,16 @@
       if (nivel === 'grave') calculo *= 1.20;
       const minimo = Math.max(600, redondearArriba10(calculo - 50));
       const maximo = redondearArriba10(calculo * 1.25);
+      rangoMin = minimo; rangoMax = maximo;
       estimacionTexto = `Cotización estimada: A partir de $${dinero(minimo)}–$${dinero(maximo)} MXN.`;
     }
 
     textoResultado.textContent = estimacionTexto;
+    // Estadística agregada sin datos personales ni ubicación exacta.
+    window.dispatchEvent(new CustomEvent('copla:cotizacion', { detail: {
+      area: areaMasCercana()?.nombre || 'Sin ubicación', tipoInmueble: tipo,
+      plagas: listaPlagas, nivel, revisionManual, rangoMin, rangoMax
+    } }));
     resultado.hidden = false;
     const area = areaMasCercana();
     const saludo = nombre ? `Hola, soy ${nombre} y` : 'Hola,';

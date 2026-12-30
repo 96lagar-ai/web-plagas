@@ -1,23 +1,29 @@
 rules_version = '2';
 
-// Reglas propuestas para reseñas públicas.
-// TODO-LUIS: revisar primero las reglas actuales en Firebase antes de publicar estas.
-// La eliminación por Luis/Gonzalo se hará desde Firebase Console hasta construir el panel con Auth.
+// COPLA: reseñas públicas + panel privado.
+// TODO-LUIS: reemplazar los dos correos de ejemplo por los correos reales
+// de las cuentas de Luis y Gonzalo en Firebase Authentication ANTES de publicar.
+// Sin ese cambio, el panel podrá iniciar sesión pero Firestore negará los datos.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function esAdmin() {
+      return request.auth != null &&
+        request.auth.token.email in [
+          'correo-luis@ejemplo.com',
+          'correo-gonzalo@ejemplo.com'
+        ];
+    }
+    function texto(valor, maximo) {
+      return valor is string && valor.size() <= maximo;
+    }
+
     match /resenas/{resenaId} {
       allow read: if true;
-
       allow create: if
-        request.resource.data.keys().hasOnly([
-          'nombre', 'zona', 'servicio', 'texto', 'estrellas', 'timestamp'
-        ]) &&
-        request.resource.data.nombre is string &&
-        request.resource.data.nombre.size() <= 60 &&
-        request.resource.data.zona is string &&
-        request.resource.data.zona.size() <= 60 &&
-        request.resource.data.servicio is string &&
-        request.resource.data.servicio.size() <= 80 &&
+        request.resource.data.keys().hasOnly(['nombre','zona','servicio','texto','estrellas','timestamp']) &&
+        texto(request.resource.data.nombre, 60) &&
+        texto(request.resource.data.zona, 60) &&
+        texto(request.resource.data.servicio, 80) &&
         request.resource.data.texto is string &&
         request.resource.data.texto.size() >= 3 &&
         request.resource.data.texto.size() <= 800 &&
@@ -25,11 +31,72 @@ service cloud.firestore {
         request.resource.data.estrellas >= 1 &&
         request.resource.data.estrellas <= 5 &&
         request.resource.data.timestamp == request.time;
+      allow update: if false;
+      allow delete: if esAdmin();
+    }
 
+    // Formulario público sin cuenta: solo puede crear una solicitud válida.
+    match /solicitudes_facturacion/{solicitudId} {
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'nombre','telefono','zona','direccion','requiereFactura','rfc','razonSocial',
+          'regimenFiscal','codigoPostal','usoCfdi','correoFacturacion','proximaVisita',
+          'notas','estado','fecha'
+        ]) &&
+        texto(request.resource.data.nombre, 120) && request.resource.data.nombre.size() >= 2 &&
+        texto(request.resource.data.telefono, 30) && request.resource.data.telefono.size() >= 7 &&
+        texto(request.resource.data.zona, 100) &&
+        texto(request.resource.data.direccion, 300) &&
+        request.resource.data.requiereFactura == 'si' &&
+        texto(request.resource.data.rfc, 13) && request.resource.data.rfc.size() >= 12 &&
+        texto(request.resource.data.razonSocial, 160) && request.resource.data.razonSocial.size() >= 2 &&
+        texto(request.resource.data.regimenFiscal, 120) && request.resource.data.regimenFiscal.size() >= 2 &&
+        texto(request.resource.data.codigoPostal, 5) && request.resource.data.codigoPostal.size() == 5 &&
+        texto(request.resource.data.usoCfdi, 80) && request.resource.data.usoCfdi.size() >= 2 &&
+        texto(request.resource.data.correoFacturacion, 160) && request.resource.data.correoFacturacion.size() >= 5 &&
+        request.resource.data.proximaVisita == '' &&
+        texto(request.resource.data.notas, 1000) &&
+        request.resource.data.estado == 'pendiente' &&
+        request.resource.data.fecha == request.time;
+      allow read, update, delete: if esAdmin();
+    }
+
+    // Estadística agregada: nunca nombre, dirección ni coordenadas.
+    match /estadisticas_cotizador/{estadisticaId} {
+      allow create: if
+        request.resource.data.keys().hasOnly(['area','tipoInmueble','plagas','nivel','revisionManual','rangoMin','rangoMax','fecha']) &&
+        texto(request.resource.data.area, 30) &&
+        texto(request.resource.data.tipoInmueble, 30) &&
+        request.resource.data.plagas is list &&
+        request.resource.data.plagas.size() >= 1 &&
+        request.resource.data.plagas.size() <= 11 &&
+        texto(request.resource.data.nivel, 20) &&
+        request.resource.data.revisionManual is bool &&
+        request.resource.data.rangoMin is int &&
+        request.resource.data.rangoMin >= 0 && request.resource.data.rangoMin <= 1000000 &&
+        request.resource.data.rangoMax is int &&
+        request.resource.data.rangoMax >= 0 && request.resource.data.rangoMax <= 1000000 &&
+        request.resource.data.fecha == request.time;
+      allow read, update, delete: if esAdmin();
+    }
+
+    match /clientes/{clienteId} {
+      allow read, create, update, delete: if esAdmin();
+      match /servicios/{servicioId} {
+        allow read, create, update, delete: if esAdmin();
+      }
+    }
+
+    // Auditoría: los administradores crean y leen; nadie edita ni borra desde la web.
+    match /auditoria/{auditoriaId} {
+      allow read: if esAdmin();
+      allow create: if esAdmin() &&
+        request.resource.data.keys().hasOnly(['accion','entidad','entidadId','detalle','usuarioUid','usuarioEmail','fecha']) &&
+        request.resource.data.usuarioUid == request.auth.uid &&
+        request.resource.data.fecha == request.time;
       allow update, delete: if false;
     }
 
-    // Todo lo demás queda cerrado hasta definir el panel privado.
     match /{document=**} {
       allow read, write: if false;
     }

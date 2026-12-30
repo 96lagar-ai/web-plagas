@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datos de facturación | COPLA</title>
+  <meta name="description" content="Envía tus datos para solicitar factura de un servicio COPLA.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/firebase-config.js"></script>
+  <script type="module" src="js/facturacion.js"></script>
+</head>
+<body>
+  <main class="section" id="contenido">
+    <div class="container">
+      <p><a href="index.html">← Volver a Inicio</a></p>
+      <h1>Datos de facturación</h1>
+      <p class="lead">No necesitas crear una cuenta. Envía tus datos y los revisaremos para emitir tu factura.</p>
+      <form id="invoice-form" class="review-form">
+        <div class="form-grid">
+          <div class="field"><label for="inv-nombre">Nombre de contacto *</label><input id="inv-nombre" maxlength="120" required></div>
+          <div class="field"><label for="inv-telefono">Teléfono *</label><input id="inv-telefono" maxlength="30" inputmode="tel" required></div>
+          <div class="field"><label for="inv-zona">Zona del servicio</label><input id="inv-zona" maxlength="100"></div>
+          <div class="field"><label for="inv-direccion">Dirección del servicio</label><input id="inv-direccion" maxlength="300"></div>
+          <div class="field"><label for="inv-rfc">RFC *</label><input id="inv-rfc" maxlength="13" required></div>
+          <div class="field"><label for="inv-razonSocial">Nombre o razón social *</label><input id="inv-razonSocial" maxlength="160" required></div>
+          <div class="field"><label for="inv-regimenFiscal">Régimen fiscal *</label><input id="inv-regimenFiscal" maxlength="120" required></div>
+          <div class="field"><label for="inv-codigoPostal">Código postal fiscal *</label><input id="inv-codigoPostal" maxlength="5" inputmode="numeric" required></div>
+          <div class="field"><label for="inv-usoCfdi">Uso CFDI *</label><input id="inv-usoCfdi" maxlength="80" required></div>
+          <div class="field"><label for="inv-correoFacturacion">Correo para enviar la factura *</label><input id="inv-correoFacturacion" type="email" maxlength="160" required></div>
+          <div class="field panel-wide"><label for="inv-notas">Notas del servicio</label><textarea id="inv-notas" maxlength="1000" rows="3" placeholder="Fecha del servicio, monto o cualquier dato que ayude a identificarlo"></textarea></div>
+        </div>
+        <label class="consent-row"><input id="inv-consent" type="checkbox" required> Acepto que COPLA use estos datos para atender mi solicitud de facturación, conforme al <a href="privacidad.html">aviso de privacidad</a>.</label>
+        <input id="inv-website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary" type="submit">Enviar datos de facturación</button>
+        <p id="invoice-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

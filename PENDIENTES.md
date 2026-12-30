@@ -208,7 +208,7 @@ Firebase se usa actualmente para guardar y mostrar reseñas mediante Firestore.
 - [x] Luis o Gonzalo podrán eliminar datos; si un cliente no tiene actualización después de 6 meses, se preguntará si se desea eliminarlo, sin borrar automáticamente.
 - [x] Construir desde el inicio con Firebase Auth/Firestore.
 - [x] Las estadísticas agregadas del cotizador se consultarán en el mismo panel privado, junto con clientes, servicios y reseñas.
-- [ ] Definir seguridad y respaldo.
+- [ ] Activar Firebase Authentication, crear cuentas de Luis/Gonzalo, reemplazar correos administradores en `firestore.rules`, publicar reglas y probar el panel según `PANEL.md`. Definir respaldo programado y captcha/App Check antes del lanzamiento.
 
 ## 9. Diseño, dominio y correcciones técnicas
 

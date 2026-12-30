@@ -3,15 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Panel | COPLA</title>
-  <meta name="description" content="Panel privado COPLA.">
+  <title>Panel privado | COPLA</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/styles.css">
-  <script src="../js/app.js" defer></script>
+  <script src="../js/firebase-config.js"></script>
+  <script type="module" src="../js/panel.js"></script>
 </head>
 <body>
-  <!-- TODO-LUIS: construir esta página en su etapa correspondiente. -->
-  <main class="section"><div class="container"><h1>Panel</h1><p>Página en construcción.</p><p><a href="../index.html">Volver a Inicio</a></p></div></main>
+  <main class="section panel-page" id="contenido">
+    <div class="container">
+      <p><a href="../index.html">← Volver a Inicio</a></p>
+      <h1>Panel privado COPLA</h1>
+      <p class="lead">Clientes, facturación, servicios, recordatorios, estadísticas y reseñas. Solo Luis y Gonzalo deben tener acceso.</p>
+
+      <section class="card panel-login" id="panel-login" aria-labelledby="login-title">
+        <h2 id="login-title">Iniciar sesión</h2>
+        <form id="login-form" class="form-grid">
+          <div class="field"><label for="login-email">Correo</label><input id="login-email" type="email" autocomplete="username" required></div>
+          <div class="field"><label for="login-password">Contraseña</label><input id="login-password" type="password" autocomplete="current-password" required></div>
+          <div class="panel-actions">
+            <button class="btn btn-primary" type="submit">Entrar</button>
+            <button class="btn btn-ghost btn-dark" id="reset-password" type="button">Olvidé mi contraseña</button>
+          </div>
+        </form>
+        <p id="login-status" role="status" aria-live="polite"></p>
+        <p class="help">No hay registro público. Las cuentas se crean manualmente en Firebase Authentication.</p>
+      </section>
+
+      <section id="panel-app" hidden>
+        <div class="panel-toolbar card">
+          <p>Sesión: <strong id="panel-user"></strong></p>
+          <div class="panel-actions">
+            <button class="btn btn-ghost btn-dark" id="export-clients" type="button">Exportar clientes CSV/Excel</button>
+            <button class="btn btn-primary" id="logout" type="button">Cerrar sesión</button>
+          </div>
+        </div>
+        <p id="panel-status" role="status" aria-live="polite"></p>
+
+        <section class="panel-grid" aria-label="Resumen">
+          <article class="card"><h2>Resumen</h2><div id="summary-list" class="panel-list"></div></article>
+          <article class="card"><h2>Recordatorios</h2><p class="help">Próximas visitas vencidas o dentro de 14 días.</p><div id="reminders-list" class="panel-list"></div></article>
+          <article class="card"><h2>Sin actualización +6 meses</h2><p class="help">No se borra nada automáticamente; tú decides.</p><div id="inactive-list" class="panel-list"></div></article>
+        </section>
+
+        <section class="card" aria-labelledby="clients-title">
+          <h2 id="clients-title">Clientes</h2>
+          <div class="field"><label for="client-search">Buscar por nombre, teléfono, zona o RFC</label><input id="client-search" type="search" placeholder="Escribe para filtrar"></div>
+          <div id="clients-list" class="panel-list"></div>
+        </section>
+
+        <section class="card" aria-labelledby="client-form-title">
+          <h2 id="client-form-title">Nuevo cliente</h2>
+          <form id="client-form" class="form-grid">
+            <input id="client-id" type="hidden">
+            <div class="field"><label for="client-nombre">Nombre *</label><input id="client-nombre" maxlength="120" required></div>
+            <div class="field"><label for="client-telefono">Teléfono</label><input id="client-telefono" maxlength="30" inputmode="tel"></div>
+            <div class="field"><label for="client-zona">Zona</label><input id="client-zona" maxlength="100"></div>
+            <div class="field"><label for="client-direccion">Dirección del servicio</label><input id="client-direccion" maxlength="300"></div>
+            <div class="field"><label for="client-requiereFactura">¿Requiere factura?</label><select id="client-requiereFactura"><option value="no">No</option><option value="si">Sí</option></select></div>
+            <div class="field"><label for="client-rfc">RFC</label><input id="client-rfc" maxlength="13"></div>
+            <div class="field"><label for="client-razonSocial">Nombre o razón social</label><input id="client-razonSocial" maxlength="160"></div>
+            <div class="field"><label for="client-regimenFiscal">Régimen fiscal</label><input id="client-regimenFiscal" maxlength="120"></div>
+            <div class="field"><label for="client-codigoPostal">Código postal fiscal</label><input id="client-codigoPostal" maxlength="5" inputmode="numeric"></div>
+            <div class="field"><label for="client-usoCfdi">Uso CFDI</label><input id="client-usoCfdi" maxlength="80"></div>
+            <div class="field"><label for="client-correoFacturacion">Correo de facturación</label><input id="client-correoFacturacion" type="email" maxlength="160"></div>
+            <div class="field"><label for="client-proximaVisita">Próxima visita</label><input id="client-proximaVisita" type="date"></div>
+            <div class="field panel-wide"><label for="client-notas">Notas</label><textarea id="client-notas" maxlength="1500" rows="3"></textarea></div>
+            <div class="panel-actions panel-wide">
+              <button class="btn btn-primary" type="submit">Guardar cliente</button>
+              <button class="btn btn-ghost btn-dark" id="client-reset" type="button">Limpiar / nuevo</button>
+              <button class="btn btn-danger" id="client-delete" type="button" hidden>Eliminar cliente</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" id="services-section" hidden aria-labelledby="services-title">
+          <h2 id="services-title">Servicios del cliente seleccionado</h2>
+          <div id="services-list" class="panel-list"></div>
+          <h3>Registrar servicio</h3>
+          <form id="service-form" class="form-grid">
+            <div class="field"><label for="service-fecha">Fecha *</label><input id="service-fecha" type="date" required></div>
+            <div class="field"><label for="service-plagas">Plagas tratadas</label><input id="service-plagas" maxlength="200" placeholder="Cucarachas, hormigas…"></div>
+            <div class="field"><label for="service-monto">Monto cobrado MXN</label><input id="service-monto" type="number" min="0" step="0.01"></div>
+            <div class="field"><label for="service-medioPago">Medio de pago</label><select id="service-medioPago"><option value="">Sin registrar</option><option>Efectivo</option><option>Transferencia</option><option>Otro</option></select></div>
+            <div class="field"><label for="service-proximaVisita">Próxima visita</label><input id="service-proximaVisita" type="date"></div>
+            <div class="field panel-wide"><label for="service-descripcion">Descripción</label><textarea id="service-descripcion" maxlength="1000" rows="3"></textarea></div>
+            <div class="panel-actions panel-wide"><button class="btn btn-primary" type="submit">Guardar servicio</button></div>
+          </form>
+        </section>
+
+        <section class="panel-grid" aria-label="Operación">
+          <article class="card"><h2>Solicitudes de facturación</h2><div id="requests-list" class="panel-list"></div></article>
+          <article class="card"><h2>Estadísticas del cotizador</h2><div id="stats-list" class="panel-list"></div></article>
+          <article class="card"><h2>Reseñas del sitio</h2><div id="reviews-list" class="panel-list"></div></article>
+          <article class="card"><h2>Auditoría reciente</h2><div id="audit-list" class="panel-list"></div></article>
+        </section>
+      </section>
+    </div>
+  </main>
 </body>
 </html>

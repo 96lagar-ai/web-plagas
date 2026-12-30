@@ -232,3 +232,19 @@ fieldset.field { border: 1px solid var(--borde); border-radius: var(--radio); pa
   .hero-layout { grid-template-columns: 1fr; }
   .hero-media img { aspect-ratio: 16 / 10; }
 }
+
+/* Panel privado y facturación */
+.panel-page .card { margin-bottom: 1.25rem; }
+.panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; align-items: start; }
+.panel-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.panel-list { display: grid; gap: .7rem; margin-top: 1rem; }
+.panel-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7rem; align-items: center; border: 1px solid var(--borde); border-radius: 12px; padding: .8rem; }
+.panel-row-stack { display: grid; justify-content: stretch; }
+.panel-wide { grid-column: 1 / -1; }
+.btn-dark { color: var(--verde-900); border-color: var(--verde-900); }
+.btn-danger { background: #9b2c2c; color: var(--blanco); border: 1px solid #9b2c2c; }
+.btn-small { min-height: 40px; padding: .45rem .8rem; }
+.consent-row { display: flex; gap: .6rem; align-items: flex-start; }
+.consent-row input { width: auto; min-height: auto; margin-top: .25rem; }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
