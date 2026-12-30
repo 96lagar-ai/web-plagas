@@ -310,3 +310,8 @@ body:has(.invoice-window)::-webkit-scrollbar{display:none}
 .review-form textarea{min-height:82px}
 .reviews-track{scrollbar-width:none}
 .reviews-track::-webkit-scrollbar{display:none}
+
+.footer-coverage{margin:0 0 1rem;line-height:1.75}
+.footer-coverage strong{color:var(--blanco)}
+.footer-coverage a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.footer-coverage a:hover,.footer-coverage a:focus-visible{border-bottom-color:var(--blanco)}
