@@ -450,3 +450,7 @@ body.panel-body:has(#panel-app:not([hidden])) .panel-page .container{
 .service-card .service-image{width:100%;height:220px;aspect-ratio:auto;object-fit:cover;flex:0 0 auto}
 .service-card p:last-child{margin-top:auto}
 @media(max-width:900px){.services-text-grid,.services-image-grid,.trust-grid{grid-template-columns:1fr}.service-card .service-image{height:240px}}
+
+/* Barra de selección de plagas: acciones claras sin aplastarse en teléfono. */
+.selection-bar .btn{flex:0 1 auto}
+@media(max-width:640px){.selection-bar{align-items:stretch}.selection-bar p{flex:1 1 100%}.selection-bar .btn{flex:1 1 150px;text-align:center}}
