@@ -1,4 +1,4 @@
-// Catálogo de Plagas: tocar tarjeta despliega ficha; botón + agrega a cotización.
+// Catálogo de Plagas: tocar tarjeta despliega ficha; botón + agrega al simulador.
 const selected=new Set();
 const KEY={Cucarachas:'cucarachas',Chinches:'chinches',Alacranes:'alacranes',Hormigas:'hormigas','Arañas':'aranas',Mosquitos:'mosquitos',Moscas:'moscas',Termitas:'termitas',Roedores:'roedores',Pulgas:'pulgas'};
 const INFO={
@@ -9,7 +9,7 @@ Hormigas:{familia:'Rastreros · Formicidae',grupo:'rastreros',cientifico:'Divers
 'Arañas':{familia:'Arácnidos · Araneae',grupo:'aracnidos',cientifico:'Diversas especies domésticas y de jardín',habitat:'Esquinas, techos, bodegas, jardines y lugares poco movidos.',caracteristicas:'Ocho patas y dos partes corporales; muchas tejen telarañas para cazar.',alimentacion:'Insectos y otros artrópodos; ayudan a controlar otras plagas.',riesgo:'La mayoría no representa riesgo importante; algunas especies pueden causar reacciones si muerden al ser presionadas.',reproduccion:'Ponen huevos en sacos de seda; las crías se dispersan por aire o caminando.'},
 Mosquitos:{familia:'Voladores · Culicidae',grupo:'voladores picadores',cientifico:'Aedes aegypti y Culex spp.',habitat:'Agua estancada en cubetas, macetas, llantas, canaletas y registros.',caracteristicas:'Delgados, con patas largas; pican más al amanecer y atardecer según especie.',alimentacion:'Las hembras buscan sangre para producir huevos; machos y hembras también toman néctar.',riesgo:'Aedes puede transmitir dengue, zika y chikungunya; por eso importa eliminar criaderos.',reproduccion:'Huevos en agua; larvas y pupas acuáticas y adulto volador en pocos días con calor.'},
 Moscas:{familia:'Voladores · Muscidae',grupo:'voladores',cientifico:'Musca domestica',habitat:'Basura, alimentos, drenajes, excremento y materia orgánica en descomposición.',caracteristicas:'Ojos grandes, cuerpo grisáceo y vuelo rápido; se posan sobre comida y desechos.',alimentacion:'Líquidos y materia orgánica; regurgitan sobre el alimento para digerirlo.',riesgo:'Pueden transportar microorganismos a alimentos y superficies.',reproduccion:'Huevos en materia orgánica húmeda; larvas/gusanos y adultos en ciclo corto con calor.'},
-Termitas:{familia:'Rastreros · Isoptera',grupo:'rastreros',cientifico:'Diversas especies subterráneas y de madera seca',habitat:'Madera, marcos, muebles, papel, suelo húmedo y estructuras ocultas.',caracteristicas:'Cuerpo blando y claro; obreras ocultas, soldados con cabeza fuerte y reproductores alados en enjambres.',alimentacion:'Celulosa de madera, papel y cartón.',riesgo:'No pican personas, pero dañan muebles y estructuras; requieren valoración antes de cotizar.',reproduccion:'Colonias con reina que pone huevos por años; pueden crecer ocultas mucho tiempo.'},
+Termitas:{familia:'Rastreros · Isoptera',grupo:'rastreros',cientifico:'Diversas especies subterráneas y de madera seca',habitat:'Madera, marcos, muebles, papel, suelo húmedo y estructuras ocultas.',caracteristicas:'Cuerpo blando y claro; obreras ocultas, soldados con cabeza fuerte y reproductores alados en enjambres.',alimentacion:'Celulosa de madera, papel y cartón.',riesgo:'No pican personas, pero dañan muebles y estructuras; requieren valoración antes de definir el servicio.',reproduccion:'Colonias con reina que pone huevos por años; pueden crecer ocultas mucho tiempo.'},
 Roedores:{familia:'Roedores · Muridae',grupo:'roedores',cientifico:'Rattus norvegicus / Mus musculus',habitat:'Techos, bodegas, patios, registros, drenajes y huecos con alimento.',caracteristicas:'Dientes incisivos de crecimiento continuo; roen para desgastarlos y exploran de noche.',alimentacion:'Granos, comida almacenada, basura, alimento de mascotas y casi cualquier resto.',riesgo:'Contaminan con orina/excremento, dañan cables y pueden transmitir enfermedades.',reproduccion:'Gestación corta y camadas frecuentes; sin control la población crece muy rápido.'},
 Pulgas:{familia:'Picadores · Pulicidae',grupo:'picadores',cientifico:'Ctenocephalides felis',habitat:'Mascotas, alfombras, camas, sillones, patios y lugares donde duermen animales.',caracteristicas:'Muy pequeñas, sin alas, saltan lejos y se mueven entre pelo y fibras.',alimentacion:'Sangre de mascotas y, en infestaciones, también de personas.',riesgo:'Picaduras, alergias en mascotas y posible transmisión de algunos patógenos.',reproduccion:'Huevos caen al ambiente; larvas y pupas se esconden en alfombras y grietas antes de salir adultas.'}
 };
@@ -18,7 +18,9 @@ function updateSelection(){
  document.querySelector('#sel-count').textContent=selected.size;
  document.querySelector('#sel-list').textContent=selected.size?`(${[...selected].join(', ')})`:'';
  const q=selected.size?`?plagas=${encodeURIComponent([...selected].map(n=>KEY[n]||n).join(','))}`:'';
- document.querySelector('#cotizar-seleccion').href=`index.html${q}#cotizador`;
+ document.querySelector('#cotizar-seleccion').href=`index.html${q}#simulador`;
+ const infoMsg=selected.size?`Hola, quiero información sobre estas plagas: ${[...selected].join(', ')}.`:'Hola, quiero información sobre una plaga.';
+ document.querySelector('#info-seleccion').href=`https://wa.me/525530813204?text=${encodeURIComponent(infoMsg)}`;
 }
 function applyFilter(kind,value){
  cards.forEach(c=>{
@@ -52,8 +54,8 @@ cards.forEach(card=>{
   <div><dt>Señales</dt><dd>${card.dataset.senales}</dd></div>
   <div><dt>Temporada</dt><dd>${card.dataset.temporada}</dd></div></dl>`;
  const add=document.createElement('button'); add.type='button'; add.className='pest-add'; add.textContent='+';
- add.setAttribute('aria-pressed','false'); add.setAttribute('aria-label',`Agregar ${name} a la lista para cotizar`);
- const label=document.createElement('p'); label.className='pest-add-label'; label.textContent='Agregar a cotización';
+ add.setAttribute('aria-pressed','false'); add.setAttribute('aria-label',`Agregar ${name} al simulador`);
+ const label=document.createElement('p'); label.className='pest-add-label'; label.textContent='Agregar al simulador';
  card.append(detail,add,label);
  const toggleInfo=()=>{detail.hidden=!detail.hidden;card.setAttribute('aria-expanded',String(!detail.hidden));};
  card.addEventListener('click',e=>{if(e.target.closest('.pest-add'))return;toggleInfo();});
@@ -63,8 +65,8 @@ cards.forEach(card=>{
   selected.has(name)?selected.delete(name):selected.add(name);
   add.setAttribute('aria-pressed',String(selected.has(name)));
   add.textContent=selected.has(name)?'✓':'+';
-  add.setAttribute('aria-label',selected.has(name)?`Quitar ${name} de la lista`:`Agregar ${name} a la lista para cotizar`);
-  label.textContent=selected.has(name)?'Agregada a cotización':'Agregar a cotización';
+  add.setAttribute('aria-label',selected.has(name)?`Quitar ${name} de la lista`:`Agregar ${name} al simulador`);
+  label.textContent=selected.has(name)?'Agregada al simulador':'Agregar al simulador';
   card.classList.toggle('selected',selected.has(name));updateSelection();
  });
 });

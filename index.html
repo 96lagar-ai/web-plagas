@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>COPLA | Control de plagas en todo Morelos</title>
-  <meta name="description" content="COPLA ofrece control de plagas y fumigación en todo el estado de Morelos. Cotiza tu servicio y protege tu hogar.">
+  <meta name="description" content="COPLA ofrece control de plagas y fumigación en todo el estado de Morelos. Calcula un costo estimado y pide información para proteger tu hogar.">
   <!-- TODO-LUIS: confirmar dominio principal antes de publicar canonical y redes sociales. -->
   <meta name="theme-color" content="#123524">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="COPLA">
   <meta property="og:title" content="COPLA | Control de plagas en todo Morelos">
-  <meta property="og:description" content="COPLA ofrece control de plagas y fumigación en todo el estado de Morelos. Cotiza tu servicio y protege tu hogar.">
+  <meta property="og:description" content="COPLA ofrece control de plagas y fumigación en todo el estado de Morelos. Calcula un costo estimado y pide información para proteger tu hogar.">
   <!-- TODO-LUIS: cambiar og:image y twitter:image a URL absoluta cuando se confirme el dominio principal; también agregar og:url y canonical. -->
   <meta property="og:image" content="imagenes/compartir-redes.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="COPLA, control de plagas y fumigaciones en todo Morelos. Cotiza ahora mismo.">
+  <meta property="og:image:alt" content="COPLA, control de plagas y fumigaciones en todo Morelos. Calcula tu costo estimado.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="imagenes/compartir-redes.jpg">
-  <meta name="twitter:image:alt" content="COPLA, control de plagas y fumigaciones en todo Morelos. Cotiza ahora mismo.">
+  <meta name="twitter:image:alt" content="COPLA, control de plagas y fumigaciones en todo Morelos. Calcula tu costo estimado.">
   <link rel="icon" href="imagenes/favicon.ico" sizes="any">
   <link rel="icon" href="imagenes/icono-copla-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="imagenes/icono-copla-192.png">
@@ -63,7 +63,7 @@
           <p class="hero-hook"><strong>¿Una plaga invadió tu espacio? La resolvemos de raíz.</strong></p>
           <p class="hero-summary">En COPLA realizamos control integral de plagas y fumigación para hogares, negocios, oficinas, jardines y eventos: desde tratamientos focalizados en interiores hasta lavado de drenajes y control en áreas abiertas. Diagnóstico rápido, aplicación profesional y seguimiento para cortar el problema y reducir el riesgo de que vuelva.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#cotizador">Cotizar servicio</a>
+            <a class="btn btn-primary" href="#simulador">Calcular costo</a>
             <a class="btn btn-ghost" href="servicios.html">Ver servicios</a>
             <a class="btn btn-ghost" href="servicios.html#productos">Ver productos</a>
           </div>
@@ -71,12 +71,12 @@
       </div>
     </section>
 
-    <!-- Cotizador con mapa; reglas en REGLAS.md. -->
-    <section class="section section-white" id="cotizador">
+    <!-- Simulador de costo con mapa; reglas en REGLAS.md. -->
+    <section class="section section-white" id="simulador"><span id="cotizador"></span>
       <div class="container reveal">
-        <span class="eyebrow">Cotización</span>
-        <h2>Ubica tu domicilio y cotiza</h2>
-        <p class="lead">Busca tu dirección y ajusta el pin en el mini mapa. La ubicación se adjuntará solamente cuando decidas enviar la cotización.</p>
+        <span class="eyebrow">Simulador</span>
+        <h2>Calcula el costo estimado</h2>
+        <p class="lead">Busca tu dirección, ajusta el pin y completa los datos para obtener una estimación. No es una cotización formal; la ubicación solo se adjuntará si decides pedir información por WhatsApp.</p>
 <form class="quote-form" id="cotizador-form">
   <div class="quote-layout">
   <section class="quote-location" aria-label="Datos de contacto y ubicación">
@@ -89,7 +89,7 @@
       <label for="direccion">1. Busca tu dirección · 2. Confirma o corrige la dirección marcada</label>
       <div id="buscador-google"></div>
       <input id="direccion" name="direccion" type="text" required placeholder="Aquí aparecerá la dirección del pin; puedes corregirla">
-      <p class="help">Busca arriba o mueve el pin. La dirección marcada aparecerá en el segundo recuadro. Si no marcas pin, escribe tu dirección, municipio o una referencia y envía tu cotización.</p>
+      <p class="help">Busca arriba o mueve el pin. La dirección marcada aparecerá en el segundo recuadro. Si no marcas pin, escribe tu dirección, municipio o una referencia para calcular el estimado.</p>
     </div>
   </div>
 
@@ -106,7 +106,7 @@
   <div class="quote-result" id="cotizacion-resultado" hidden aria-live="polite">
     <strong id="cotizacion-texto"></strong>
     <p class="help">Precio sujeto a confirmación durante la visita.</p>
-    <a class="btn btn-green" id="enviar-whatsapp" target="_blank" rel="noopener">Enviar cotización por WhatsApp</a>
+    <a class="btn btn-green" id="enviar-whatsapp" target="_blank" rel="noopener">Pedir información por WhatsApp</a>
   </div>
   </section>
 
@@ -160,7 +160,7 @@
   </div>
   <div class="form-grid" id="campos-inmueble" aria-live="polite"></div>
 
-  <button class="btn btn-primary" type="submit">Cotizar</button>
+  <button class="btn btn-primary" type="submit">Calcular costo</button>
   </div>
   </div>
 
@@ -172,14 +172,14 @@
       <div class="container reveal">
         <span class="eyebrow">Cobertura</span>
         <h2>Cubrimos todo el estado de Morelos</h2>
-        <p class="lead">Cotiza desde cualquier municipio de Morelos. Revisaremos tu ubicación, disponibilidad y agenda para confirmar el servicio.</p>
+        <p class="lead">Calcula tu estimado desde cualquier municipio de Morelos. Revisaremos tu ubicación, disponibilidad y agenda para confirmar el servicio.</p>
         <div class="grid">
           <article class="card"><h3>Municipios principales</h3><p>Cuernavaca, Jiutepec, Temixco, Emiliano Zapata, Xochitepec, Tepoztlán, Yautepec, Cuautla, Yecapixtla, Ciudad Ayala, Tlayacapan, Atlatlahucan, Jojutla, Zacatepec, Puente de Ixtla y Tlaltizapán.</p></article>
-          <article class="card"><h3>¿Tu municipio no aparece?</h3><p>No te quedes sin cotizar. Envíanos tu ubicación, dirección o una referencia y revisaremos disponibilidad para atenderte en cualquier municipio de Morelos.</p></article>
+          <article class="card"><h3>¿Tu municipio no aparece?</h3><p>No te quedes sin información. Envíanos tu ubicación, dirección o una referencia y revisaremos disponibilidad para atenderte en cualquier municipio de Morelos.</p></article>
           <article class="card"><h3>¿Cómo confirmamos tu servicio?</h3><p>Primero revisamos ubicación, tipo de inmueble, plaga y nivel de infestación. Con eso confirmamos precio, fecha y horario antes de agendar.</p></article>
           <article class="card"><h3>Atención según agenda</h3><p>Atendemos de lunes a viernes de 8:00 a 18:00 y sábado de 9:00 a 16:00. Fuera de ese horario podemos programar el servicio con anticipación.</p></article>
           <article class="card"><h3>Hogares, negocios y eventos</h3><p>La cobertura aplica para casas, departamentos, Airbnb, negocios, oficinas, restaurantes, almacenes, jardines, áreas abiertas y eventos.</p></article>
-          <article class="card"><h3>Sin adivinar el precio</h3><p>Usa el cotizador para obtener un estimado y envíalo por WhatsApp. Si tu caso necesita revisión especial, te lo diremos antes de confirmar.</p></article>
+          <article class="card"><h3>Sin adivinar el precio</h3><p>Usa el simulador para obtener un estimado y, si quieres, envíanoslo por WhatsApp para pedir información. Si tu caso necesita revisión especial, te lo diremos antes de confirmar.</p></article>
         </div>
         </div>
     </section>
@@ -260,8 +260,8 @@
         <details class="card"><summary><strong>¿Qué debo preparar?</strong></summary><p>Guarda los alimentos y deja el lugar lo más limpio posible. No limpies después de la aplicación, porque podrías retirar o neutralizar el ingrediente activo.</p></details>
         <details class="card"><summary><strong>¿Tengo que salir de casa durante el servicio?</strong></summary><p>Depende del tratamiento y de quiénes estén en el inmueble. Antes de aplicar te diremos si conviene salir, cuánto esperar para reingresar y qué cuidados seguir con niños, adultos mayores y mascotas.</p></details>
         <details class="card"><summary><strong>¿Cuánto dura el efecto?</strong></summary><p>La garantía es de 21 días sin ver plagas siguiendo las indicaciones. La protección suele durar de 2 a 3 meses, según condiciones del lugar, limpieza posterior y corrección de accesos o refugios.</p></details>
-        <details class="card"><summary><strong>¿La cotización de la página es el precio final?</strong></summary><p>Es una cotización estimada. Confirmamos el precio antes de agendar después de revisar ubicación, inmueble, plaga y nivel de infestación.</p></details>
-        <details class="card"><summary><strong>¿Qué plagas controlan?</strong></summary><p>Cucarachas, chinches, alacranes, hormigas, arañas, mosquitos, moscas, termitas, roedores, pulgas y otras plagas comunes. Si no sabes cuál es, mándanos una foto o descríbela al cotizar.</p></details>
+        <details class="card"><summary><strong>¿El costo del simulador es el precio final?</strong></summary><p>Es solo una estimación. Confirmamos el precio antes de agendar después de revisar ubicación, inmueble, plaga y nivel de infestación.</p></details>
+        <details class="card"><summary><strong>¿Qué plagas controlan?</strong></summary><p>Cucarachas, chinches, alacranes, hormigas, arañas, mosquitos, moscas, termitas, roedores, pulgas y otras plagas comunes. Si no sabes cuál es, mándanos una foto o descríbela al pedir información.</p></details>
         <details class="card"><summary><strong>¿Atienden negocios, jardines y eventos?</strong></summary><p>Sí. Atendemos hogares, Airbnb, negocios, oficinas, restaurantes, almacenes, jardines, áreas abiertas y eventos, con servicio preventivo o correctivo según la necesidad.</p></details>
         <details class="card"><summary><strong>¿En qué horario atienden?</strong></summary><p>Lunes a viernes de 8:00 a 18:00 y sábado de 9:00 a 16:00. Servicios fuera de horario se programan con anticipación.</p></details>
         <details class="card"><summary><strong>¿Puedo pedir factura?</strong></summary><p>Sí. Podemos facturar cualquier servicio; al solicitarla revisaremos los datos y el tratamiento del IVA según el caso.</p></details>
@@ -311,7 +311,7 @@
   </footer>
 
   <!-- WhatsApp fijo: número principal. Ver REGLAS.md, sección 1. -->
-  <a class="wa-float" href="https://wa.me/527773638388?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20servicio%20de%20control%20de%20plagas." target="_blank" rel="noopener" aria-label="Enviar WhatsApp a COPLA"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 27l5.6-1.4c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3Zm5.8 16.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.6l1 2.5c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1.1-1.3c.2-.3.4-.2.8-.1l2.3 1.1c.3.2.6.3.6.5.1.2.1.9-.3 1.4Z"/></svg></a>
+  <a class="wa-float" href="https://wa.me/525530813204?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20servicio%20de%20control%20de%20plagas." target="_blank" rel="noopener" aria-label="Enviar WhatsApp a COPLA"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 27l5.6-1.4c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3Zm5.8 16.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.6l1 2.5c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1.1-1.3c.2-.3.4-.2.8-.1l2.3 1.1c.3.2.6.3.6.5.1.2.1.9-.3 1.4Z"/></svg></a>
   <script src="js/facturacion-modal.js" defer></script>
 </body>
 </html>

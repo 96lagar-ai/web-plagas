@@ -129,7 +129,7 @@
   function invalidarResultado() {
     if (!resultadoVigente) return;
     resultadoVigente = false;
-    textoResultado.textContent = 'Cambiaste datos de la cotización. Pulsa Cotizar otra vez para actualizar el precio y el mensaje.';
+    textoResultado.textContent = 'Cambiaste datos del simulador. Pulsa Calcular costo otra vez para actualizar la estimación y el mensaje.';
     enlaceWhatsApp.hidden = true;
     enlaceWhatsApp.removeAttribute('href');
     resultado.hidden = false;
@@ -268,7 +268,7 @@
       const minimo = Math.max(600, redondearArriba10(calculo - 50));
       const maximo = redondearArriba10(calculo * 1.25);
       rangoMin = minimo; rangoMax = maximo;
-      estimacionTexto = `Cotización estimada: A partir de $${dinero(minimo)}–$${dinero(maximo)} MXN.`;
+      estimacionTexto = `Costo estimado: A partir de $${dinero(minimo)}–$${dinero(maximo)} MXN.`;
     }
 
     textoResultado.textContent = estimacionTexto;
@@ -281,12 +281,12 @@
     const area = areaMasCercana() || AREAS[0]; // Sin pin: número principal; canalización interna posterior.
     const saludo = nombre ? `Hola, soy ${nombre} y` : 'Hola,';
     const ubicacionTexto = ubicacion ? `\nUbicación: https://www.google.com/maps?q=${ubicacion.lat},${ubicacion.lng}` : '';
-    const mensaje = `${saludo} me interesa cotizar ${tipoTexto.toLowerCase()}. ${detalles}. ` +
+    const mensaje = `${saludo} quiero información sobre el servicio para ${tipoTexto.toLowerCase()}. ${detalles}. ` +
       `He visto ${plagasTexto}, y considero que el nivel de infestación es ${nivel}. ` +
       `Dirección o referencia: ${direccion}. ${estimacionTexto}${ubicacionTexto}`;
 
-    enlaceWhatsApp.href = `https://wa.me/${area.telefono}?text=${encodeURIComponent(mensaje)}`;
-    enlaceWhatsApp.textContent = 'Enviar cotización por WhatsApp';
+    enlaceWhatsApp.href = `https://wa.me/525530813204?text=${encodeURIComponent(mensaje)}`;
+    enlaceWhatsApp.textContent = 'Pedir información por WhatsApp';
     enlaceWhatsApp.removeAttribute('aria-disabled');
     enlaceWhatsApp.hidden = false;
     resultadoVigente = true;
