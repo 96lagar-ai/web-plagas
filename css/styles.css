@@ -442,3 +442,11 @@ body.panel-body:has(#panel-app:not([hidden])) .panel-page .container{
 .pest-choice:has(input:focus-visible){outline:3px solid var(--terracota-500);outline-offset:2px}
 @media (max-width:980px){.pest-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.pest-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Servicios: separar texto e imágenes para evitar tarjetas estrechas y huecos enormes. */
+.services-text-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1.25rem}
+.services-image-grid,.trust-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.service-card{display:flex;flex-direction:column}
+.service-card .service-image{width:100%;height:220px;aspect-ratio:auto;object-fit:cover;flex:0 0 auto}
+.service-card p:last-child{margin-top:auto}
+@media(max-width:900px){.services-text-grid,.services-image-grid,.trust-grid{grid-template-columns:1fr}.service-card .service-image{height:240px}}
